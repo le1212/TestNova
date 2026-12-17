@@ -1,0 +1,39 @@
+node_modules/
+dist/
+server/data/
+data/
+data-legacy/
+*.tsbuildinfo
+*.log
+monkey_log.txt
+.DS_Store
+.runtime/*.png
+.runtime/*.log
+.tmp-*
+gui-test-screenshots/
+.workbuddy/
+
+wechat-gateway/gateway.env
+__pycache__/
+*.pyc
+wechat-gateway/logs/
+wechat-gateway/vendor/
+
+# 微信网关运行时产物
+wechat-gateway/cursors.json
+shots/
+.zcode/plans/
+
+# 本地测试/审计工作目录（轮次实跑账本、截图等临时产物）
+.agent-work/
+
+# k6 压测引擎二进制（外部工具不入 git，见 performanceRunner.resolveK6）
+server/bin/
+downloads/
+
+# 验收走查产物（截图与临时脚本，不入库）
+acceptance-shots/
+perf-page-full.png
+
+# Agent 工具本地忽略配置（仅本机生效，不入库）
+.zcodeignore

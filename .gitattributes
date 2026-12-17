@@ -1,0 +1,30 @@
+# 换行符与文本属性策略（与 .editorconfig 配套，见 docs/agent-playbook.md §4.5、§21.3）。
+#
+# 取舍说明：本仓库的生产环境是 Windows，工作区长期是 CRLF，且历史提交量大。
+# 这里**不做**全局 `* text=auto eol=lf` 重规范化——那会让全仓文件在下次提交时
+# 变成「已修改」，产生覆盖全仓的噪音 diff，违反 docs/agent-playbook.md §12.2 单一目的提交。
+# 只针对「换行符会破坏功能」的少数文件类型做定向固定。
+
+# Git 钩子必须是 LF：Windows 下若被转成 CRLF，Git 执行时报 bad interpreter，
+# 提交门禁会静默失效（这不是格式偏好，是功能性要求）。
+.githooks/*  text eol=lf
+*.sh         text eol=lf
+
+# Windows 专有脚本必须保持 CRLF，否则 cmd/powershell 解析异常。
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# 二进制资源不做任何转换与合并。
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.docx  binary
+*.xlsx  binary
+*.zip   binary
+*.br    binary
+*.gz    binary
+*.node  binary

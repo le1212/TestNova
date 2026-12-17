@@ -1,0 +1,458 @@
+/* Shared UI contract: one rhythm for operational pages and forms. */
+:root {
+  --ui-control-height: 32px;
+  --ui-control-height-sm: 28px;
+  --ui-control-radius: 8px;
+  --ui-section-gap: 24px;
+  --ui-card-pad: 24px;
+  --ui-surface-muted: #f6f8fc;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Every work surface uses the same quiet frame. Page-specific styles may add
+   semantic accents, but should not change the base radius, border, or shadow.
+   柔和主题：卡片一律无描边，靠弥散阴影与底色脱开。 */
+.page-shell .ant-card,
+.page-shell .card-panel,
+.page-shell .table-card,
+.page-shell .workspace-section,
+.page-shell .global-table-shell {
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-card);
+  background: var(--card);
+}
+
+.page-shell .ant-card-head,
+.page-shell .workspace-section-head {
+  border-bottom-color: var(--line-soft);
+  background: var(--card);
+}
+
+.page-shell .ant-card-head-title,
+.page-shell .workspace-section-title {
+  color: var(--ink-strong);
+  font-weight: 650;
+}
+
+.page-shell .workspace-section > .card-panel,
+.page-shell .workspace-section > .table-card,
+.page-shell .table-card > .global-table-shell {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.app-layout > .ant-layout,
+.app-layout .ant-layout-content,
+.page-content,
+.page-shell {
+  min-width: 0;
+}
+
+.page-shell {
+  max-width: 100%;
+}
+
+/* 页头结构（sticky/留白/底色）统一由 pages.css 收口，这里只管排版节奏。 */
+.page-header {
+  min-height: 52px;
+  margin-bottom: var(--ui-section-gap);
+}
+
+.page-title {
+  font-size: 18px;
+  line-height: 22px;
+}
+
+/* 页头内的裸 h1 与 page-title 同规格，保证页头高度与侧边栏 logo 条（52px）对齐。 */
+.page-header h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.page-sub {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.page-main > .workspace-section,
+.page-main > .card-panel,
+.page-main > .table-card {
+  margin-bottom: var(--ui-section-gap);
+}
+
+.workspace-section-head {
+  min-height: 56px;
+  padding-inline: var(--ui-card-pad);
+}
+
+/* 区块头与内嵌表格卡片之间保留呼吸距离；
+   贴合式布局（如用例库 table-card 的 margin: 0 !important、缺陷页筛选条在前）不受影响 */
+.workspace-section > .workspace-section-head + .global-table-shell,
+.workspace-section > .workspace-section-head + .table-card {
+  margin-top: 16px;
+}
+
+.workspace-section-title {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.page-shell .ant-btn:not(.ant-btn-sm):not(.ant-btn-lg) {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+  padding-inline: 14px;
+  border-radius: var(--ui-control-radius);
+  font-size: 14px;
+  line-height: 34px;
+}
+
+.page-shell .ant-btn-sm {
+  height: var(--ui-control-height-sm);
+  min-height: var(--ui-control-height-sm);
+  padding-inline: 10px;
+  border-radius: var(--ui-control-radius);
+  font-size: 12px;
+  line-height: 28px;
+}
+
+.page-shell .ant-btn-lg {
+  height: var(--control-height-lg);
+  min-height: var(--control-height-lg);
+  padding-inline: 18px;
+  border-radius: var(--ui-control-radius);
+  font-size: 14px;
+  line-height: 42px;
+}
+
+.page-shell .ant-btn.ant-btn-icon-only:not(.ant-btn-sm):not(.ant-btn-lg) {
+  width: var(--ui-control-height);
+  min-width: var(--ui-control-height);
+  padding-inline: 0;
+}
+
+.page-shell .ant-btn-sm.ant-btn-icon-only {
+  width: var(--ui-control-height-sm);
+  min-width: var(--ui-control-height-sm);
+  padding-inline: 0;
+}
+
+.page-shell .ant-btn-lg.ant-btn-icon-only {
+  width: var(--control-height-lg);
+  min-width: var(--control-height-lg);
+  padding-inline: 0;
+}
+
+.page-shell .ant-input:not(textarea),
+.page-shell .ant-input-affix-wrapper,
+.page-shell .ant-select-single .ant-select-selector,
+.page-shell .ant-picker,
+.page-shell .ant-input-number {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-control-radius) !important;
+  font-size: 14px;
+}
+
+/* 箭头的 top:50% 参照 .ant-select 根盒，文字却居中在被抬高的内层选择器里：
+   size="small" 的根盒是 antd 写死的 24px，必须跟上面一起同高，否则箭头偏上 4px */
+.page-shell .ant-select-single.ant-select-sm {
+  height: var(--ui-control-height);
+}
+
+.page-shell .ant-input-search .ant-input-group,
+.page-shell .ant-input-search .ant-input-group-addon,
+.page-shell .ant-input-search .ant-input-search-button {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+}
+
+/* 搜索框与搜索按钮是一个整体：接缝两侧保持平角，避免双圆角造成的视觉撕裂 */
+.page-shell .ant-input-search .ant-input-affix-wrapper {
+  border-radius: var(--ui-control-radius) 0 0 var(--ui-control-radius) !important;
+}
+
+.page-shell .ant-input-search .ant-input-search-button {
+  border-radius: 0 var(--ui-control-radius) var(--ui-control-radius) 0;
+}
+
+.page-shell textarea.ant-input {
+  min-height: 104px;
+  padding: 9px 11px;
+  line-height: 1.6;
+}
+
+.page-shell .ant-form-item {
+  margin-bottom: var(--form-gap-page);
+}
+
+/* Modal/Drawer portal 到 body，.page-shell 够不到弹层内表单——必须单独收口（弹层取紧凑一档） */
+.ant-modal .ant-form-item,
+.ant-drawer .ant-form-item {
+  margin-bottom: var(--form-gap-modal);
+}
+
+.ant-modal .ant-form-item:last-child,
+.ant-drawer .ant-form-item:last-child,
+.page-shell .ant-form-item:last-child {
+  margin-bottom: 0;
+}
+
+.page-shell .ant-form-item-label {
+  padding-bottom: 6px;
+}
+
+.page-shell .ant-form-item-label > label {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* label/说明文字字号（原 workspace.css 无作用域规则迁入；弹层内同样生效） */
+.ant-form-item-label > label { color: var(--ink-strong); font-size: 13px; }
+.ant-form-item-explain-error, .ant-form-item-extra { font-size: 12px; line-height: 1.45; }
+
+.page-shell .ant-card-head {
+  min-height: 52px;
+  padding-inline: var(--ui-card-pad);
+}
+
+.page-shell .ant-card-head-title {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.page-shell .ant-card-body {
+  padding: var(--ui-card-pad);
+}
+
+.page-shell .ant-tag {
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.page-shell .ant-tabs-nav {
+  border-bottom-color: var(--line-soft);
+}
+
+.page-shell .ant-table-thead > tr > th {
+  color: var(--ink-muted);
+  background: var(--ui-surface-muted);
+  font-weight: 650;
+}
+
+.page-shell .ant-table-tbody > tr > td {
+  color: var(--text);
+  border-bottom-color: var(--line-soft);
+}
+
+.page-shell .ant-table-tbody > tr:hover > td {
+  background: #f5f9ff !important;
+}
+
+/* Evidence and environment are one information family: labels share a
+   neutral column and values share the same readable baseline. */
+.defect-detail-page .defect-detail-tabs .ant-descriptions-bordered .ant-descriptions-view,
+.defect-detail-page .defect-environment {
+  border-color: var(--border);
+  border-radius: var(--panel-radius);
+}
+
+.defect-detail-page .defect-detail-tabs .ant-descriptions-view > table {
+  table-layout: fixed;
+}
+
+.defect-detail-page .defect-detail-tabs .ant-descriptions-item-label,
+.defect-detail-page .defect-environment-item span {
+  color: var(--ink-muted);
+  background: var(--ui-surface-muted);
+  font-weight: 600;
+}
+
+.defect-detail-page .defect-detail-tabs .ant-descriptions-item-label {
+  width: 112px !important;
+}
+
+.defect-detail-page .defect-detail-tabs .ant-descriptions-item-content,
+.defect-detail-page .defect-environment-item strong {
+  color: var(--text);
+  background: var(--card);
+  font-weight: 450;
+}
+
+.defect-detail-page .defect-detail-tabs .defect-evidence-item-expected .ant-descriptions-item-content,
+.defect-detail-page .defect-detail-tabs .defect-evidence-item-actual .ant-descriptions-item-content {
+  font-weight: 550;
+}
+
+.defect-detail-page .defect-detail-tabs .defect-evidence-item-expected .ant-descriptions-item-content {
+  background: #fffaf0;
+}
+
+.defect-detail-page .defect-detail-tabs .defect-evidence-item-actual .ant-descriptions-item-content {
+  background: #f5f8ff;
+}
+
+.defect-detail-page .defect-environment {
+  overflow: hidden;
+  margin-top: 0;
+  border-top: 1px solid var(--line-soft);
+  background: var(--card);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+}
+
+.defect-detail-page .defect-environment-head {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.defect-detail-page .defect-environment-descriptions {
+  margin: 0 !important;
+}
+
+.defect-detail-page .defect-environment-descriptions .ant-descriptions-view {
+  border: 0;
+  border-radius: 0;
+}
+
+.defect-detail-page .defect-environment-descriptions .ant-descriptions-view > table {
+  table-layout: fixed;
+}
+
+.defect-detail-page .defect-environment-descriptions .ant-descriptions-row > th,
+.defect-detail-page .defect-environment-descriptions .ant-descriptions-row > td {
+  border-color: var(--line-soft) !important;
+}
+
+.defect-detail-page .defect-environment-descriptions .ant-descriptions-item-label {
+  width: 112px;
+}
+
+.defect-detail-page .defect-environment-descriptions .ant-descriptions-item-content {
+  min-height: 42px;
+}
+
+.defect-detail-page .defect-environment-item {
+  min-height: 48px;
+  border-bottom-color: var(--line-soft);
+}
+
+.defect-detail-page .defect-environment-item:nth-child(odd) {
+  border-right-color: var(--line-soft);
+}
+
+.defect-detail-page .defect-hero-card::before {
+  background: var(--primary);
+}
+
+.page-shell .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+/* Overlay content follows the same calm rhythm as the page workspace.
+   Modal spacing lives only on .ant-modal-content (12/16); header, body and
+   footer stay bare so every dialog shares one consistent spacing scale. */
+.ant-modal .ant-modal-content { padding: 12px 16px; }
+
+/* Drawer 与 Modal 同一套节奏（12/16），消除弹层间距双标 */
+.ant-drawer .ant-drawer-header {
+  min-height: 60px;
+  padding: 12px 16px;
+}
+
+.ant-modal .ant-modal-header {
+  min-height: 0;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.ant-drawer .ant-drawer-body {
+  padding: 12px 16px;
+}
+
+.ant-modal .ant-modal-body {
+  padding: 0;
+}
+
+.ant-modal .ant-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ant-modal .ant-modal-footer .ant-btn + .ant-btn {
+  margin-inline-start: 0;
+}
+
+.ant-modal .ant-btn:not(.ant-btn-sm):not(.ant-btn-lg):not(.ant-btn-icon-only),
+.ant-drawer .ant-btn:not(.ant-btn-sm):not(.ant-btn-lg):not(.ant-btn-icon-only) {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+  padding-inline: 14px;
+  font-size: 14px;
+}
+
+.ant-modal .ant-btn-sm:not(.ant-btn-icon-only),
+.ant-drawer .ant-btn-sm:not(.ant-btn-icon-only) {
+  height: var(--ui-control-height-sm);
+  min-height: var(--ui-control-height-sm);
+  padding-inline: 10px;
+}
+
+/* Tables stay scan-friendly while gaining enough room around each datum. */
+.page-shell .global-table-shell .ant-table-thead > tr > th {
+  padding: 12px var(--table-cell-gutter);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.page-shell .global-table-shell .ant-table-tbody > tr > td {
+  padding: 13px var(--table-cell-gutter);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.page-shell .ant-pagination {
+  margin-top: 20px;
+  /* antd 分页默认 align-items: stretch，「共 N 条」与箭头是固定高度，行内元素高度不一致时会顶到上沿；统一垂直居中 */
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .page-header {
+    min-height: 52px;
+    padding-block: 4px;
+    margin-bottom: 12px;
+  }
+
+  .page-shell .ant-card-body {
+    padding: 16px;
+  }
+
+  .ant-modal .ant-modal-header,
+  .ant-drawer .ant-drawer-header {
+    padding: 14px 16px;
+  }
+
+  .ant-modal .ant-modal-body,
+  .ant-drawer .ant-drawer-body {
+    padding: 16px;
+  }
+}

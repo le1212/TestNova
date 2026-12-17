@@ -1,0 +1,22 @@
+# EditorConfig：统一缩进 / 换行 / 编码，主流编辑器默认识别，无需插件。
+# 与 AGENTS.md §1（命名与书写）、docs/agent-playbook.md §4.5、§14.4 配套使用。
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+# Markdown 行尾双空格是换行语义，不能裁剪。
+trim_trailing_whitespace = false
+
+[*.{cmd,bat,ps1}]
+# Windows 脚本必须保持 CRLF，否则 cmd 解析异常。
+end_of_line = crlf
+
+[*.{json,jsonc}]
+indent_size = 2

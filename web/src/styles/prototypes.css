@@ -1,0 +1,906 @@
+/* 原型库与画板查看器。依赖全局 tokens：--card / --border / --text / --text-2 / --ink-muted / --primary / --primary-soft / 半径与间距令牌。 */
+
+.proto-viewer {
+  display: grid;
+  /* 侧栏定宽 300px：画板列表是导航不是主角，画布才是视觉中心 */
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: var(--space-4);
+  height: 100%;
+  min-height: 0;
+}
+
+.proto-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding-right: var(--space-1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.proto-proto-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.proto-proto-picker .ant-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 刷新原型列表：低频工具动作，无边框幽灵图标，不与选择器拼双框 */
+.proto-reload-btn {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: var(--text-2);
+}
+
+.proto-board-search {
+  flex: 0 0 auto;
+}
+
+/* 框内搜索图标：次级灰，不与占位文本抢视觉 */
+.proto-board-search .ant-input-prefix,
+.proto-draft-board-search .ant-input-prefix {
+  margin-inline-end: var(--space-2);
+  color: var(--ink-muted);
+}
+
+.proto-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1 1 auto;
+  min-height: 72px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px;
+}
+
+.proto-board-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.proto-board-item:hover {
+  background: var(--primary-soft);
+}
+
+.proto-board-item.is-active {
+  background: var(--primary-soft);
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+.proto-board-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.proto-board-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.proto-board-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-board-meta {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-board-bound {
+  flex: 0 0 auto;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 20px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  white-space: nowrap;
+}
+
+.proto-canvas-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  min-width: 0;
+}
+
+.proto-canvas-toolbar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.proto-canvas-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-canvas-zoom {
+  flex: 0 0 auto;
+  min-width: 48px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.proto-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(45deg, #f3f5fa 25%, transparent 25%, transparent 75%, #f3f5fa 75%),
+    linear-gradient(45deg, #f3f5fa 25%, transparent 25%, transparent 75%, #f3f5fa 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.proto-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.proto-canvas-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 平移由 JSX 内联 transform: translate 驱动；缩放由 img 布局宽高完成（高质量重采样）。
+     不要加 will-change / translateZ 提合成层：会强制按原始尺寸栅格化再由合成器缩小，适应态文字发虚 */
+}
+
+.proto-canvas-img {
+  display: block;
+  /* 宽高由 JS 按缩放比例内联设置（布局级缩放，高质量重采样）；max-width:none 防止被容器压缩 */
+  max-width: none;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.proto-canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* 画板小图 onload 前的占位，避免列表跳动 */
+.proto-thumb-fallback {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--line-soft);
+}
+
+/* 原型库卡片 */
+.proto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.proto-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.proto-card-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.proto-card-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-card-meta {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-card-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* 绑定面板（需求文档内）：次级区块视觉——降权不降功能，让画布保持视觉中心 */
+.proto-bind-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+.proto-bind-title {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-bind-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.proto-bind-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: 168px;
+  overflow: auto;
+}
+
+.proto-bind-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.proto-bind-item:hover {
+  background: var(--bg);
+}
+
+.proto-bind-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.proto-bind-item-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-bind-item-section {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-drift-tag {
+  flex: 0 0 auto;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 20px;
+  color: #b45309;
+  background: #fdf2e3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 原文-原型一致性走查（绑定面板内，默认折叠成一行） */
+.proto-walk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.proto-walk-collapse .ant-collapse-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 12px !important;
+}
+
+.proto-walk-collapse .ant-collapse-expand-icon {
+  display: flex;
+  align-items: center;
+  align-self: center !important;
+  margin-inline-end: 0;
+}
+
+/* 箭头 svg 内联基线会让 22px 盒子中心上偏，flex 居中拉回 */
+.proto-walk-collapse .ant-collapse-expand-icon .anticon {
+  display: flex;
+  align-items: center;
+}
+
+.proto-walk-head {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.proto-walk-title {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.proto-walk-info {
+  flex: 0 0 auto;
+  color: var(--text-2);
+}
+
+.proto-walk-head .ant-tag {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.proto-walk-head .proto-walk-meta {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.proto-walk-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* 摘要行：统计与操作就近排布，不再分置头/尾 */
+.proto-walk-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.proto-walk-summary .proto-walk-meta {
+  min-width: 0;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--text-2);
+}
+
+.proto-walk-alert {
+  margin: 0;
+}
+
+/* 优先级分组：无边框的轻量分区，组间只留分隔线 */
+.proto-walk-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.proto-walk-group + .proto-walk-group {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--line-soft);
+}
+
+.proto-walk-group-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.proto-walk-group-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--text-2);
+  font-size: 10px;
+  transition: transform 0.15s ease;
+}
+
+.proto-walk-group-arrow.is-open {
+  transform: rotate(90deg);
+}
+
+.proto-walk-group-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.proto-walk-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-1) 0 var(--space-2) 14px;
+}
+
+.proto-walk-item + .proto-walk-item {
+  border-top: 1px dashed var(--line-soft);
+}
+
+.proto-walk-item-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.proto-walk-item-head .ant-tag {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.proto-walk-item-msg {
+  display: -webkit-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.proto-walk-item-msg.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.proto-walk-item-toggle {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--primary);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.proto-walk-item-loc {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-2);
+}
+
+/* 冲突提示：降权为带左侧警示条的文本块，不再用整片亮黄底抢视觉 */
+.proto-walk-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-left: 2px solid #d48806;
+  border-radius: var(--radius-sm);
+  background: #fffbe6;
+}
+
+.proto-walk-warnings-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #ad6800;
+}
+
+.proto-walk-warnings-icon {
+  flex: 0 0 auto;
+}
+
+.proto-walk-warning-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: #613700;
+  list-style: none;
+}
+
+.proto-walk-warning-list li {
+  padding-left: 0;
+}
+
+/* 页头自动同步控制（管理员）：开关 + 间隔选择 */
+.proto-autosync-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-subtle, transparent);
+}
+
+.proto-autosync-label {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* 从原型生成需求文档（批次四）：选择态与预览态 */
+.proto-draft-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.proto-draft-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.proto-draft-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--text);
+}
+
+.proto-draft-label-hint {
+  margin-left: var(--space-2);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+/* 画板搜索框：与画板面板同宽，位于工具头与面板之间 */
+.proto-draft-board-search {
+  margin-bottom: var(--space-1);
+}
+
+.proto-draft-boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-3);
+  max-height: 264px;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+}
+
+/* 长画板名单行省略，保证三列行高一致；全名靠 title 悬停查看 */
+.proto-draft-boards .ant-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+  margin: 0;
+}
+
+.proto-draft-boards .ant-checkbox-wrapper > span:last-child {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-draft-boards-empty {
+  padding: var(--space-4);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-2);
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.proto-draft-boards-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+
+/* AI 只产出草稿：一行紧凑说明，不与表单抢视觉权重 */
+.proto-draft-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-2);
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+
+.proto-draft-note .anticon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+/* 按章节生成需求点开关：说明文字随行内联，不另占一行 */
+.proto-draft-points-toggle {
+  margin-top: var(--space-1);
+  font-size: 13px;
+}
+
+.proto-draft-points-toggle .proto-draft-label-hint {
+  margin-left: var(--space-2);
+}
+
+/* 落库方式下的口径说明：一行轻提示，不与表单抢视觉权重 */
+.proto-draft-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.proto-draft-hint .anticon {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--primary);
+}
+
+.proto-draft-hint.is-warning {
+  color: var(--warning);
+}
+
+.proto-draft-hint.is-warning .anticon {
+  color: var(--warning);
+}
+
+.proto-draft-hint .ant-btn {
+  flex: 0 0 auto;
+  height: 20px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.proto-draft-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.proto-draft-preview-alert {
+  margin: 0;
+}
+
+/* 校验结果汇总：标签与说明同一行，数量语义一眼可见 */
+.proto-draft-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.proto-draft-summary .ant-tag {
+  margin-inline-end: 0;
+}
+
+.proto-draft-conflict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.proto-draft-conflict > span {
+  flex: 1 1 320px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.proto-draft-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.proto-draft-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+}
+
+.proto-draft-section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.proto-draft-section-head .ant-input-affix-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 逐章落库动作：与标题输入同高、固定宽度，右侧删除按钮不被挤动 */
+.proto-draft-action {
+  flex: 0 0 auto;
+  width: 150px;
+}
+
+/* 业务分类：与标题、动作同高；固定窄宽，避免挤压标题输入 */
+.proto-draft-category {
+  flex: 0 0 auto;
+  width: 116px;
+}
+
+/* 优先级：与分类同高的窄选择器 */
+.proto-draft-priority {
+  flex: 0 0 auto;
+  width: 74px;
+}
+
+/* 匹配状态行：标签与说明首行顶对齐，长文本自然换行 */
+.proto-draft-section-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-1) var(--space-2);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+
+.proto-draft-section-meta .ant-tag {
+  margin-inline-end: 0;
+  line-height: 18px;
+}
+
+.proto-draft-section-note {
+  flex: 1 1 240px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.proto-draft-section-hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.proto-draft-section-hint.is-error {
+  color: var(--danger);
+}
+
+.proto-draft-section-boards {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 侧栏「AI 生成需求文档」：主动作入口用淡蓝瓦片与字段类控件拉开层级（同设置页激活页签语言）；
+   选择器写到 .ant-btn 根上压住 antd cssinjs 同权重规则，并真实覆盖 default 描边与白底 */
+.proto-draft-btn.ant-btn {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid transparent;
+}
+
+.proto-draft-btn.ant-btn:hover,
+.proto-draft-btn.ant-btn:focus-visible {
+  color: var(--primary);
+  background: var(--primary-soft-deep);
+}
+
+.proto-draft-btn.ant-btn:active {
+  color: var(--primary);
+  background: var(--primary-soft-deep);
+}
+
+.proto-draft-btn > span + span {
+  margin-left: 6px;
+}

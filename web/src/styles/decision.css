@@ -1,0 +1,52 @@
+/* AI 评审结果通用布局：行卡式列表、行间留呼吸，标签与文案首行顶对齐。
+   缺陷质量检查 / 失败分流 / 需求点可测性 / 用例可执行性共用。 */
+.decision-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.decision-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.decision-finding > .ant-tag {
+  margin-inline-end: 0;
+}
+
+.decision-finding-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 行尾操作位（如用例改进的逐条入口）：贴右、与首行内容顶对齐 */
+.decision-finding-action {
+  flex: none;
+  margin-left: auto;
+}
+
+.decision-finding-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.decision-finding-meta .ant-tag {
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.decision-alert {
+  margin-bottom: 12px;
+}

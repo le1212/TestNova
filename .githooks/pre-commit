@@ -1,0 +1,5 @@
+#!/bin/sh
+# pre-commit 钩子（见 docs/agent-playbook.md §15.1、§21.1）。
+# 扫描暂存区敏感信息，命中即阻断提交。
+# 启用：git config core.hooksPath .githooks
+node scripts/scan-secrets.mjs

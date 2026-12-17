@@ -1,0 +1,133 @@
+/* 环境变量抽屉：Postman Variables 面板的企业级实现。
+   Drawer 渲染在 body 级 portal，样式必须挂在 .env-vars-drawer 根类下。 */
+
+.env-vars-drawer .ant-drawer-header { padding: 12px 16px; border-bottom-color: #eef2f8; }
+.env-vars-drawer .ant-drawer-body { display: flex; min-height: 0; flex-direction: column; padding: 0; overflow: hidden; }
+
+.env-vars-drawer .ev-shell { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+
+/* 标题行：标题 + 环境切换 + 设为当前环境 */
+.env-vars-drawer .ev-titlebar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.env-vars-drawer .ev-title { flex: none; color: #172033; font-size: 15px; font-weight: 650; }
+.env-vars-drawer .ev-env-select { flex: 0 1 260px; min-width: 120px; }
+
+/* 基础地址卡 */
+.env-vars-drawer .ev-base { padding: 12px 16px; border-bottom: 1px solid #eef2f8; background: #f8fafc; }
+.env-vars-drawer .ev-base-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #53647b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.env-vars-drawer .ev-base-row { display: flex; align-items: center; gap: 8px; }
+
+.env-vars-drawer .ev-base-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #1f3350;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.env-vars-drawer .ev-base-hint { margin-top: 4px; color: #97a1b1; font-size: 11px; }
+.env-vars-drawer .ev-base-hint code { color: #53647b; font-family: Consolas, monospace; }
+
+/* 工具条：搜索 / 分组 / 批量揭示 */
+.env-vars-drawer .ev-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 16px 8px; }
+.env-vars-drawer .ev-search { flex: 1; min-width: 0; }
+
+.env-vars-drawer .ev-count { display: flex; align-items: center; gap: 6px; padding: 0 16px 8px; color: #97a1b1; font-size: 11px; }
+
+/* 变量表 */
+.env-vars-drawer .ev-table-head,
+.env-vars-drawer .ev-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) minmax(0, 1fr) 86px;
+  gap: 10px;
+  align-items: center;
+}
+
+.env-vars-drawer .ev-table-head {
+  padding: 6px 16px;
+  border-top: 1px solid #eef2f8;
+  border-bottom: 1px solid #eef2f8;
+  background: #fff;
+  color: #97a1b1;
+  font-size: 11px;
+}
+
+.env-vars-drawer .ev-actions-head { text-align: right; }
+.env-vars-drawer .ev-body { flex: 1; min-height: 0; overflow: auto; }
+
+.env-vars-drawer .ev-row {
+  min-height: 30px;
+  padding: 4px 16px;
+  border-bottom: 1px solid #f5f7fb;
+  font-size: 12px;
+}
+
+.env-vars-drawer .ev-row:hover { background: #f7faff; }
+
+.env-vars-drawer .ev-key {
+  overflow: hidden;
+  color: #26364d;
+  font-family: Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.env-vars-drawer .ev-value {
+  overflow: hidden;
+  color: #53647b;
+  font-family: Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.env-vars-drawer .ev-value.is-empty { color: #c3cddd; font-style: italic; }
+
+.env-vars-drawer .ev-actions { display: flex; justify-content: flex-end; gap: 2px; opacity: 0; transition: opacity 0.12s; }
+.env-vars-drawer .ev-row:hover .ev-actions,
+.env-vars-drawer .ev-row:focus-within .ev-actions { opacity: 1; }
+
+/* 前缀分组 */
+.env-vars-drawer .ev-group + .ev-group { border-top: 1px solid #eef2f8; }
+
+.env-vars-drawer .ev-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-bottom: 1px solid #eef2f8;
+  background: #fbfcfe;
+  color: #53647b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.env-vars-drawer .ev-group-count { color: #a7b1c2; font-weight: 400; }
+
+/* 状态区与页脚 */
+.env-vars-drawer .ev-pad { padding: 14px 16px; }
+.env-vars-drawer .ev-hint { color: #8492a5; font-size: 12px; line-height: 1.7; }
+.env-vars-drawer .ev-error { color: #a8321e; font-size: 12px; }
+
+.env-vars-drawer .ev-foot {
+  flex: none;
+  padding: 8px 16px;
+  border-top: 1px solid #eef2f8;
+  background: #fbfcfe;
+  color: #97a1b1;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.env-vars-drawer .ev-foot code { color: #53647b; font-family: Consolas, monospace; }
+.env-vars-drawer .ev-foot b { color: #26364d; }

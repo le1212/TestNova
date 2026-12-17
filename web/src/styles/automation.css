@@ -1,0 +1,151 @@
+
+/* ---------- 接口流程可视化编排（ApiFlowEditor） ---------- */
+
+.api-flow-editor .api-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.api-flow-editor .api-flow-step {
+  border-radius: 10px;
+  background: var(--ui-tile-bg, #f2f6fd);
+}
+
+/* 停用态步骤：整行置灰 + 摘要打删除线（与引擎「跳过并记日志」语义对应） */
+.api-flow-editor .api-flow-step.is-disabled {
+  opacity: 0.55;
+}
+
+.api-flow-editor .api-flow-step.is-disabled .api-flow-url {
+  text-decoration: line-through;
+}
+
+.api-flow-editor .api-flow-step.drag-over {
+  outline: 2px dashed var(--ui-accent, #2e6be6);
+  outline-offset: -2px;
+}
+
+.api-flow-editor .api-flow-step-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.api-flow-editor .api-flow-drag-handle {
+  cursor: grab;
+  color: var(--ui-text-tertiary, #8a8f98);
+  letter-spacing: -2px;
+  user-select: none;
+}
+
+.api-flow-editor .api-flow-step-summary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.api-flow-editor .api-flow-method {
+  flex: none;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.api-flow-editor .api-flow-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.api-flow-editor .api-flow-step-actions {
+  flex: none;
+}
+
+.api-flow-editor .api-flow-step-detail {
+  padding: 4px 12px 12px;
+}
+
+.api-flow-editor .api-flow-field-label {
+  margin: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-text-secondary, #5a6478);
+}
+
+.api-flow-editor .api-mono {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+}
+
+.api-flow-definition-list {
+  max-height: 380px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.api-flow-definition-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.api-flow-definition-row:hover {
+  background: rgba(46, 107, 230, 0.08);
+}
+
+.api-flow-editor .api-flow-def-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.api-flow-editor .api-flow-def-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--ui-text-secondary, #5a6478);
+}
+
+/* ---------- 控制器节点（条件/循环/等待） ---------- */
+
+.api-flow-editor .api-flow-step.is-controller {
+  background: rgba(138, 92, 246, 0.06);
+}
+
+.api-flow-editor .api-flow-controller-badge {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(138, 92, 246, 0.12);
+  color: #8a5cf6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.api-flow-editor .api-flow-child-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+}

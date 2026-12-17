@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-03T06:06:41.413Z",
+  "note": "仓储同步 SQL 棘轮基线：只减不增；迁移完成后应清空。禁止把新增文件或新增计数写入本表。",
+  "totals": {
+    "prepare": 0,
+    "transaction": 0,
+    "defaultParam": 0,
+    "syncExport": 0,
+    "raw": 0
+  },
+  "files": {}
+}

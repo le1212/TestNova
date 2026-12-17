@@ -1,0 +1,144 @@
+/** MCP 授权页：单卡片居中，仅保留授权确认必需的信息与动作。 */
+.mcp-authorize-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--page-gutter);
+  background: var(--bg);
+}
+
+.mcp-authorize-card {
+  width: min(420px, 100%);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.mcp-authorize-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mcp-authorize-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.mcp-authorize-title {
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mcp-authorize-client {
+  color: var(--primary);
+}
+
+/* 授权范围选择：两张可点选的选项卡，选中态用主色描边表达 */
+.mcp-authorize-grant {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.mcp-authorize-grant-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.mcp-authorize-grant-option:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* 单选点与首行文字顶对齐（多行说明文案不得垂直居中） */
+.mcp-authorize-grant-option input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.mcp-authorize-grant-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mcp-authorize-grant-option strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mcp-authorize-grant-option em {
+  color: var(--text-2);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.mcp-authorize-note {
+  margin: 0 0 24px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mcp-authorize-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.mcp-authorize-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.mcp-authorize-result h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mcp-authorize-result-icon {
+  font-size: 44px;
+}
+
+.mcp-authorize-result-icon.is-success {
+  color: var(--success);
+}
+
+.mcp-authorize-result-icon.is-error {
+  color: var(--warning);
+}
+
+.mcp-authorize-error {
+  max-width: 320px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}

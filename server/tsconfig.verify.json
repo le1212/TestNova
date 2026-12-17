@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/services/modules.ts",
+    "src/modules/cases/services/caseIdentifier.ts",
+    "src/modules/cases/services/caseEndpoints.ts",
+    "src/ai/businessTools.ts",
+    "src/ai/writeTools.ts",
+    "src/routes/projects.ts"
+  ],
+  "compilerOptions": { "noEmit": true, "incremental": false }
+}

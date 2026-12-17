@@ -1,0 +1,72 @@
+/* 测试点设计详情：结构化字段（前置/方法/数据/预期/依据）在工作台行下方展开编辑。 */
+
+.requirements-wb-row-wrap {
+  border-top: 1px dashed #f0f3f8;
+}
+
+.requirements-wb-group-head + .requirements-wb-row-wrap {
+  border-top: 0;
+}
+
+.requirements-wb-row-wrap > .requirements-wb-row {
+  border-top: 0;
+}
+
+.requirements-wb-design {
+  /* 40px = 行左内缩 12px + 勾选框 16px + 间距 8px，让设计字段与测试点标题列左对齐 */
+  padding: 10px 12px 12px 40px;
+  border-top: 1px dashed #eef2f8;
+  background: #fbfcfe;
+}
+
+.requirements-wb-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.requirements-wb-design-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.requirements-wb-design-grid label > span {
+  color: #667085;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.requirements-wb-design-grid label.is-wide {
+  grid-column: 1 / -1;
+}
+
+.requirements-wb-design-grid .ant-select {
+  width: 100%;
+}
+
+.requirements-wb-design-detail {
+  margin-top: 8px;
+  color: #8a8f98;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.requirements-wb-coverage-gap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .requirements-wb-design {
+    padding-left: 12px;
+  }
+
+  .requirements-wb-design-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

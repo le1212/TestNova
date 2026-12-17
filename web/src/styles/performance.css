@@ -1,0 +1,717 @@
+/* 性能测试页：企业级性能工作台。
+   层级：引擎状态 → KPI 概览 → 场景启动台 → 最近运行摘要 + 运行记录。
+   面板与卡片沿用 tokens 的白卡 + 弥散阴影，语义色只用于运行状态。 */
+
+/* ---------- 引擎状态 ---------- */
+
+.perf-engine-alert {
+  margin-bottom: 20px;
+  border-radius: var(--panel-radius);
+}
+
+.perf-engine-alert code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.1);
+  font-size: 12px;
+}
+
+/* ---------- KPI 概览 ---------- */
+
+.perf-metrics {
+  margin-bottom: 24px;
+}
+
+.perf-metrics .metric {
+  min-height: 104px;
+  padding: 18px 20px;
+}
+
+.perf-metrics .metric-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 18px;
+}
+
+/* 彩色圆点表达指标语义，避免整张卡片着色。 */
+.perf-metrics .metric-label::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--skipped);
+  content: '';
+}
+
+.perf-metrics .metric-accent .metric-label::before { background: var(--primary); }
+.perf-metrics .metric-success .metric-label::before { background: var(--success); }
+.perf-metrics .metric-warning .metric-label::before { background: var(--warning); }
+.perf-metrics .metric-danger .metric-label::before { background: var(--danger); }
+
+.perf-metrics .metric-value {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 30px;
+}
+
+.perf-metrics .metric-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* ---------- 区块头 ---------- */
+
+.perf-count {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.perf-section-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perf-engine-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f3f5f9;
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.perf-engine-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--skipped);
+}
+
+.perf-engine-chip.is-ok { background: rgba(34, 197, 94, 0.09); color: #15803d; }
+.perf-engine-chip.is-ok i { background: var(--success); }
+.perf-engine-chip.is-off { background: rgba(239, 68, 68, 0.08); color: #b91c1c; }
+.perf-engine-chip.is-off i { background: var(--danger); }
+
+/* ---------- 场景卡片 ---------- */
+
+.perf-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+  padding: 20px var(--panel-pad) 24px;
+}
+
+.perf-scenario-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* 188px 保证「无描述」卡片与有描述卡片同高，底部操作区对齐。 */
+  min-height: 188px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.perf-scenario-card:hover {
+  border-color: #d5e0f2;
+  box-shadow: 0 8px 24px rgba(29, 41, 88, 0.06);
+}
+
+.perf-scenario-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.perf-scenario-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-strong);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perf-scenario-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 18px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.perf-scenario-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.perf-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #f4f6fa;
+  color: var(--text-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.perf-chip-warn {
+  background: rgba(245, 158, 11, 0.1);
+  color: #b45309;
+}
+
+.perf-scenario-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.perf-scenario-last {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perf-scenario-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 新建场景占位卡：与场景卡同尺寸，避免仅有 1 个场景时留下空洞。 */
+.perf-scenario-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 188px;
+  padding: 18px;
+  border: 1px dashed #c9d5e8;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text-2);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.perf-scenario-add:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.perf-scenario-add .anticon {
+  font-size: 18px;
+}
+
+.perf-scenario-add span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.perf-scenario-add small {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+/* ---------- 运行状态 ---------- */
+
+.perf-run-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.perf-run-state i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--skipped);
+}
+
+.perf-run-state-running i {
+  background: var(--primary);
+  animation: perf-pulse 1.6s ease-out infinite;
+}
+
+.perf-run-state-passed i { background: var(--success); }
+.perf-run-state-failed i { background: var(--danger); }
+.perf-run-state-error i { background: var(--warning); }
+
+@keyframes perf-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 107, 230, 0.22); }
+  70% { box-shadow: 0 0 0 5px rgba(46, 107, 230, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 107, 230, 0); }
+}
+
+/* ---------- 最近一次运行 ---------- */
+
+.perf-latest {
+  padding: 18px var(--panel-pad) 20px;
+  border-bottom: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, rgba(46, 107, 230, 0.055), rgba(46, 107, 230, 0));
+}
+
+.perf-latest-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.perf-latest-eyebrow {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.perf-latest-title {
+  margin-top: 4px;
+  color: var(--ink-strong);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+.perf-latest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-latest-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.perf-kpi {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(46, 107, 230, 0.1);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.perf-kpi > span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.perf-kpi > strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-strong);
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.perf-kpi em {
+  margin-left: 2px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.perf-kpi .ant-tag {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 8px;
+}
+
+/* ---------- 运行记录表 ---------- */
+
+.page-shell .perf-runs-section .perf-run-table .ant-table-tbody > tr > td {
+  vertical-align: middle;
+}
+
+.perf-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-muted {
+  color: var(--ink-muted);
+}
+
+/* ---------- 空态与加载 ---------- */
+
+.perf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 44px 24px 48px;
+}
+
+.perf-empty .ant-empty {
+  margin: 0;
+}
+
+.perf-empty-desc {
+  max-width: 420px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.perf-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 112px 与单行场景卡高度接近，加载态不会造成页面跳动。 */
+  min-height: 112px;
+}
+
+/* ---------- 场景编辑抽屉（沿用原有信息密度） ---------- */
+
+.perf-script {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+}
+
+.perf-stage-editor {
+  padding: 8px 0 4px;
+}
+
+.perf-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--ui-text-secondary, #5a6478);
+}
+
+/* ---------- 运行详情抽屉 ---------- */
+
+.perf-run-detail .ant-drawer-body {
+  padding: 20px 24px 32px;
+}
+
+.perf-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.perf-detail-summary {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(46, 107, 230, 0.05), rgba(46, 107, 230, 0));
+}
+
+.perf-detail-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.perf-detail-heading {
+  min-width: 0;
+}
+
+.perf-detail-eyebrow {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.perf-detail-title {
+  margin-top: 4px;
+  color: var(--ink-strong);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+.perf-detail-summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-detail-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.perf-detail-metrics .metric {
+  min-height: 92px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  box-shadow: none;
+}
+
+.perf-detail-metrics .metric-value {
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.perf-detail-metrics .metric-hint {
+  margin-top: 4px;
+}
+
+.perf-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.perf-detail-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.perf-detail-section-head h3 {
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+.perf-detail-section-head p {
+  margin: 2px 0 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.perf-chart-card {
+  padding: 12px 12px 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.perf-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 16px;
+}
+
+.perf-chart-empty .ant-empty {
+  margin: 0;
+}
+
+.perf-threshold-table {
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+}
+
+.perf-threshold-head,
+.perf-threshold-line {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(120px, 1fr) 80px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.perf-threshold-head {
+  border-bottom: 1px solid var(--line-soft);
+  background: #f8fafd;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.perf-threshold-line {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.perf-threshold-line:last-child {
+  border-bottom: 0;
+}
+
+.perf-threshold-line code {
+  color: var(--text-2);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.perf-threshold-line .ant-tag {
+  margin: 0;
+}
+
+.perf-detail-deltas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.perf-delta-card {
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.perf-delta-card > span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.perf-delta-card .ant-tag {
+  margin-top: 6px;
+  margin-inline-end: 0;
+}
+
+.perf-detail-error {
+  max-height: 220px;
+  overflow: auto;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(239, 68, 68, 0.14);
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.05);
+  color: #7f1d1d;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1100px) {
+  .perf-latest-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .perf-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .perf-scenario-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .perf-section-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .perf-latest {
+    padding: 16px;
+  }
+
+  .perf-latest-head {
+    flex-direction: column;
+  }
+
+  .perf-latest-meta {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .perf-detail-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .perf-detail-deltas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .perf-detail-summary-head {
+    flex-direction: column;
+  }
+
+  .perf-detail-summary-meta {
+    justify-content: flex-start;
+  }
+
+  .perf-threshold-head,
+  .perf-threshold-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 64px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .perf-metrics {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,181 @@
+/* 组织协作页（Organizations + 详情抽屉）：
+   沿用全站柔和主题令牌（14px 面板 / 弥散阴影 / 淡灰蓝内嵌底），禁止硬编码色值。 */
+
+/* ---------- 组织列表 ---------- */
+.org-scale {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.org-scale b {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+/* ---------- 详情抽屉 ---------- */
+.org-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 名称下的一行元信息：编码 + 描述弱化为次级文本，不与列表内容争层级 */
+.org-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.org-detail-code {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--ui-surface-muted, #f6f8fc);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.org-detail-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 区块标题：小节标题 + 计数徽标，操作按钮右置；替代「卡片套表格」的双层结构 */
+.org-detail-block {
+  min-width: 0;
+}
+
+.org-detail-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.org-detail-block-head h4 {
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+.org-detail-count {
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--ui-surface-muted, #f6f8fc);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 紧凑行列表：32px 行高 + 细分隔线，替代表格的厚重表头与边框 */
+.org-detail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+
+.org-detail-row:last-child {
+  border-bottom: 0;
+}
+
+.org-detail-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-strong);
+}
+
+.org-detail-row-role {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.org-detail-row-count {
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.org-detail-row-actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 状态点：替代彩色 Tag 的低噪状态展示（进行中=淡绿 / 已归档=灰） */
+.org-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.org-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22a861;
+}
+
+.org-status.is-archived::before {
+  background: #d0d5dd;
+}
+
+/* ---------- 添加成员弹窗 ---------- */
+.org-role-pick-label {
+  margin-bottom: 8px;
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 唯一角色的说明文字：有信息增量（权限范围），非复述标签 */
+.org-role-hint {
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* 提交前预览行：所见即所得，替代提交后才发现选错的往返 */
+.org-batch-preview {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ui-surface-muted, #f6f8fc);
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+}

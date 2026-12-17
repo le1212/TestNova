@@ -1,0 +1,4 @@
+#!/bin/sh
+# commit-msg 钩子（见 docs/agent-playbook.md §12.1、§15.1、§21.1）。
+# 校验提交信息格式，不合规即阻断。$1 为 git 传入的提交信息文件路径。
+node scripts/check-commit-msg.mjs "$1"

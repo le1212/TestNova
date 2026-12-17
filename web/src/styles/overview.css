@@ -1,0 +1,759 @@
+/* Stats trend already has a section header; avoid rendering a second heading
+ * and keep the chart content off the panel edge. */
+.workspace-section > .workspace-section-head + h4 {
+  display: none;
+}
+
+.workspace-section > .workspace-section-head + h4 + div {
+  margin: 0 20px 20px;
+}
+
+.workspace-section:has(> .workspace-section-head + h4) {
+  overflow: hidden;
+}
+
+.workspace-section:has(> .workspace-section-head + h4) > .workspace-section-head + h4 + div {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.dashboard-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: linear-gradient(115deg, #ffffff 0%, #f4f7fb 100%);
+}
+
+/* Overview dashboard component contract: independent KPI cards, 8px panels,
+   and one blue section rule for stable scanning across the dashboard. */
+.dashboard-context { display: none; }
+.project-overview-content {
+  display: flex;
+  flex-direction: column;
+}
+.project-overview-content > .dashboard-context { order: 0; }
+.project-overview-content > .defect-overview-section { order: 1; }
+.project-overview-content > .metric-strip.metric-strip-six { order: 2; }
+.project-overview-content > .quality-overview-section { order: 3; }
+.project-overview-content > .dashboard-primary-grid { order: 4; }
+.project-overview-content > .dashboard-secondary-grid { order: 5; }
+.project-overview-content > .defect-analysis-section { order: 6; }
+.project-overview-content > .my-projects-section { order: 7; }
+.dashboard-primary-grid,
+.dashboard-secondary-grid {
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.metric-strip.metric-strip-six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  overflow: visible;
+  margin-bottom: 20px;
+  background: transparent;
+}
+.metric-strip.metric-strip-six .metric {
+  min-height: 92px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: var(--panel-radius);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.metric-strip.metric-strip-six .metric-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 18px;
+}
+.metric-strip.metric-strip-six .metric-label::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+  content: '';
+}
+.metric-strip.metric-strip-six .metric-success .metric-label::before { background: #22a861; }
+.metric-strip.metric-strip-six .metric-warning .metric-label::before { background: #f59e0b; }
+.metric-strip.metric-strip-six .metric-danger .metric-label::before { background: #ef4444; }
+.metric-strip.metric-strip-six .metric-value {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 30px;
+}
+.metric-strip.metric-strip-six .metric-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.dashboard-primary-grid,
+.dashboard-secondary-grid {
+  gap: 16px;
+  margin-bottom: 20px;
+}
+/* 区块头：去掉蓝色横条，改为通栏柔和分隔线，标题自身加粗即可建立层级 */
+.dashboard-primary-grid > .workspace-section > .workspace-section-head,
+.dashboard-secondary-grid > .workspace-section > .workspace-section-head,
+.quality-overview-section > .workspace-section-head,
+.defect-analysis-section > .workspace-section-head,
+.my-projects-section > .workspace-section-head,
+.defect-overview-section > .workspace-section-head,
+.projects-table-section > .workspace-section-head {
+  position: relative;
+  min-height: 52px;
+  padding-inline: var(--ui-card-pad);
+  border-bottom: 1px solid var(--line-soft);
+}
+.dashboard-panel {
+  min-height: 300px;
+  max-height: 300px;
+}
+.dashboard-panel .workspace-section-title,
+.defect-overview-section .workspace-section-title,
+.projects-table-section .workspace-section-title {
+  color: var(--ink-strong);
+  font-size: 14px;
+  font-weight: 650;
+}
+.quality-panel { padding: var(--ui-card-pad); }
+.quality-panel-top { margin-bottom: 12px; }
+.quality-panel-top > b { font-size: 24px; }
+.quality-current .quality-breakdown {
+  /* 面板被栅格拉高时，统计标签与按钮锚定卡片底部；padding-top 保证进度条下方最小呼吸间距 */
+  gap: 12px;
+  margin: auto 0 var(--space-3);
+  padding-top: var(--space-4);
+}
+.dashboard-list { padding-inline: var(--ui-card-pad); }
+.dashboard-list .ant-list-item { min-height: 40px; padding: 9px 4px; }
+.dashboard-list .ant-list-item-meta-description { line-height: 1.4; }
+.dashboard-list .ant-list-item-action .ant-btn { color: var(--primary); }
+.dashboard-risk-priority {
+  display: inline-grid;
+  width: 28px;
+  height: 20px;
+  place-items: center;
+  border-radius: 4px;
+  color: #fff;
+  background: #ef4444;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 20px;
+}
+.dashboard-risk-P1 { background: #f59e0b; }
+.dashboard-risk-P2 { color: var(--primary); background: var(--primary-soft); }
+.dashboard-risk-P3,
+.dashboard-risk-P4 { color: #667085; background: #f2f4f7; }
+.dashboard-activity-meta { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-muted); font-size: 11px; }
+.dashboard-activity-meta .ant-tag { margin-inline-end: 0; padding-inline: 5px; font-size: 11px; line-height: 18px; }
+.dashboard-activity-meta small { color: #98a2b3; font-size: 11px; }
+/* 模块行栅格与基础布局在 workspace.css 单一定义;此处只补名字与通过率的展示细节 */
+.module-health-name { overflow: hidden; color: var(--text-2); font-size: 12px; text-overflow: ellipsis; }
+.module-health-rate { color: var(--ink-muted); font-size: 12px; font-style: normal; font-variant-numeric: tabular-nums; text-align: right; }
+.module-health-rate.is-complete { color: #22a861; font-size: 14px; }
+.projects-table-section { margin-bottom: 20px; }
+.projects-table-section > .table-card {
+  width: calc(100% - 48px);
+  margin: 0 24px 24px !important;
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+.projects-table-section .global-table-shell { border: 0; }
+.projects-table-section .ant-table-thead > tr > th { height: 40px; padding-block: 0; }
+.projects-table-section .ant-table-tbody > tr > td { height: 52px; padding-block: 8px; }
+.defect-overview-section { margin-bottom: 20px; }
+.defect-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px var(--ui-card-pad) 24px;
+}
+/* 内嵌于白色区块的瓦片：用淡灰蓝底替代描边，避免卡中卡的描边堆叠 */
+.defect-overview-card {
+  display: flex;
+  min-width: 0;
+  min-height: 84px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ui-surface-muted, #f6f8fc);
+  color: var(--ink-strong);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+.defect-overview-card:hover,
+.defect-overview-card:focus-visible {
+  background: #eef3fd;
+  box-shadow: 0 4px 14px rgba(29, 41, 88, 0.06);
+  outline: none;
+}
+.defect-overview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.defect-overview-label i { width: 7px; height: 7px; border-radius: 50%; background: #98a2b3; }
+.defect-overview-card strong { margin-top: 5px; font-size: 24px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.defect-overview-card small { margin-top: 4px; color: #98a2b3; font-size: 11px; line-height: 16px; }
+.defect-overview-card.is-danger .defect-overview-label i { background: #ef4444; }
+.defect-overview-card.is-danger strong { color: #c0392b; }
+.defect-overview-card.is-warning .defect-overview-label i { background: #f59e0b; }
+.defect-overview-card.is-accent .defect-overview-label i { background: var(--primary); }
+.defect-overview-card.is-success .defect-overview-label i { background: #22a861; }
+.defect-overview-card.is-success strong { color: #22a861; }
+
+@media (max-width: 1500px) {
+  .metric-strip.metric-strip-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .defect-overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.dashboard-context h1 {
+  margin: 4px 0 4px;
+  color: var(--ink-strong);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.dashboard-context > div:first-child > span {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.dashboard-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.dashboard-health {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dashboard-health > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dashboard-health small {
+  width: 100%;
+  color: var(--ink-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.dashboard-grid .workspace-section { height: 100%; margin-bottom: 0; }
+.dashboard-grid { margin-bottom: 20px; }
+
+/* Defect quality analysis section */
+.defect-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px var(--ui-card-pad);
+}
+
+.analysis-severity,
+.analysis-modules,
+.analysis-timing {
+  display: flex;
+  flex-direction: column;
+}
+
+.defect-analysis-grid h4 {
+  margin: 0 0 16px;
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.severity-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.severity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.severity-label {
+  width: 50px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.severity-bar-container {
+  flex: 1;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.severity-bar {
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+.severity-bar:hover {
+  transform: scaleY(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.severity-bar-critical { background: #ef4444; }
+.severity-bar-high { background: #f97316; }
+.severity-bar-medium { background: #3b82f6; }
+.severity-bar-low { background: #94a3b8; }
+
+.severity-count {
+  width: 32px;
+  text-align: right;
+  color: var(--ink-strong);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.module-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.module-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ui-surface-muted, #f6f8fc);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.module-item:hover {
+  background: #eef3fd;
+  box-shadow: 0 2px 8px rgba(29, 41, 88, 0.06);
+}
+
+.module-rank {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.module-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-strong);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.module-count {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.timing-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.timing-value {
+  color: var(--ink-strong);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timing-unit {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.timing-hint {
+  margin-top: 8px;
+  color: #98a2b3;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1400px) {
+  .defect-analysis-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* My projects quick switch section */
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 16px var(--ui-card-pad) 20px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.project-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.project-card-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary) 0%, #4facfe 100%);
+  color: #fff;
+  font-size: 20px;
+}
+
+.project-card-name {
+  width: 100%;
+  margin-bottom: 6px;
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-card-meta {
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1200px) {
+  .project-cards {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+/* 当前版本质量通栏面板：轮次状态 + 燃尽图 + 缺陷趋势；内嵌瓦片按柔和主题用淡底、无描边 */
+.quality-overview-section {
+  margin-bottom: 20px;
+}
+
+.version-quality-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 4fr) minmax(0, 4fr) minmax(0, 5fr);
+  gap: 16px;
+  align-items: stretch;
+  padding: 20px var(--ui-card-pad);
+}
+
+.quality-current.quality-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.quality-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ui-surface-muted, #f6f8fc);
+}
+
+.quality-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quality-tile h4 {
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.quality-tile .ant-empty {
+  margin: auto 0;
+}
+
+/* 燃尽视图：每轮一条水平进度条（已执行比例），满轮打勾，与模块分布视觉语言统一 */
+.burndown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.burndown-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 1fr) minmax(120px, 2.2fr) 44px;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease;
+}
+
+.burndown-row:hover,
+.burndown-row:focus-visible {
+  background: #eef3fd;
+  outline: none;
+}
+
+.burndown-row-name {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 比例轨道:燃尽(执行进度)与模块分布(通过率)共用的中性轨道件 */
+.rate-track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4e9f2;
+}
+
+.rate-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.rate-fill.is-complete {
+  background: #22a861;
+}
+
+.burndown-value {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.burndown-value.is-complete {
+  color: #22a861;
+  font-weight: 650;
+}
+
+/* 共享 SVG 面积趋势图（TrendAreaChart：概览缺陷趋势 + 工作台我的节奏） */
+.trend-area-wrap {
+  position: relative;
+  padding: 2px 0;
+}
+
+.trend-area-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+.trend-area-svg {
+  display: block;
+  max-width: 100%;
+}
+
+.trend-area-grid {
+  stroke: var(--line-soft);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.trend-area-max {
+  fill: var(--ink-muted);
+  font-size: 10px;
+  text-anchor: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-area-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trend-area-point {
+  stroke: var(--card);
+  stroke-width: 1.5;
+}
+
+.trend-area-peak {
+  font-size: 10px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+
+.trend-area-hoverline {
+  stroke: var(--primary);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.trend-area-hitbox {
+  cursor: crosshair;
+}
+
+.trend-area-tooltip {
+  position: absolute;
+  /* 悬浮卡片落在量级标注下方，避免盖住右上角的 max 提示 */
+  top: 30px;
+  z-index: 3;
+  min-width: 108px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink-strong);
+  font-size: 12px;
+  line-height: 1.6;
+  pointer-events: none;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.trend-area-tooltip-date {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.trend-area-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trend-area-tooltip-row i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.trend-area-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.trend-area-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trend-area-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.trend-area-date {
+  fill: var(--ink-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+
+/* 响应式：中屏「当前状态」独占一行，图表并排；小屏全部单列 */
+@media (max-width: 1500px) {
+  .version-quality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quality-current.quality-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .version-quality-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

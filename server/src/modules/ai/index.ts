@@ -1,0 +1,20 @@
+/** AI module public API: capability services/repositories consumed by adapters and MCP tools; HTTP routes are assembled by the composition root. */
+// ---- AI 能力服务/仓储：供适配层、其他模块与 MCP 工具经公开 API 调用 ----
+export { countAiMemory, countRunningAgentTasks, deleteAiTodoByAi, deleteOldestAiMemory, findAiTask, findOpenAiTodoByContent, insertAiMemory, insertAiTask, insertAiTodo, listAiMemories, listAiTasks, listAiTodoRows, nextAiTodoSort, stopAiTask, updateAiTask, updateAiTodoStatusByAi, expireApproval, expireStaleApprovals, findApproval, findSettingValue, insertApproval, settleApproval, listFailedExecutionRecords, listPointEndpointRows, listRequirementPointBriefs, listPointAnalysisContents, findCaseInsightSource, findDocSummary, markDocSummaryFailed, upsertDocSummaryCompleted, findMcpCapabilityCache, upsertMcpCapabilityConnected, upsertMcpCapabilityError, findEnabledSkillFile, listEnabledSkillRows, listSkillFileContents } from './repositories/aiTools.js';
+export { insertCaseAiSuggestionWithDecisionRun, findCaseInsight, touchCaseInsightUser, upsertCaseInsight, findDefectProjectId, insertDefectAiSuggestion, findLatestDefectSummarySuggestion, listFailedExecutionRecordsForTriage, findPushProjectId, completeRequirementPointAnalysis, failRequirementPointAnalysis, findRequirementPointAnalysis, startRequirementPointAnalysis, completeRequirementPointPolish, failRequirementPointPolish, startRequirementPointPolish, findScenarioProjectId, upsertTestPointReview, listCaseSummariesByIds } from './repositories/aiCapabilities.js';
+export { buildCapabilityContext } from './services/aiCapabilityContext.js';
+export { recordAiUsage, startAiUsageRetention, getAiUsageSummary } from './services/aiUsage.js';
+export { findAiWorkTaskContextState, updateAiWorkTaskContextState } from './repositories/aiWorkTasks.js';
+export { findAiAttachmentsOwnedByIds } from './repositories/aiAttachments.js';
+export { asPrototypeRow, existingBoardIds, loadBoards, loadLinks, loadPrototype, loadRequirement, sectionMapOf } from './repositories/aiToolsPrototype.js';
+export type { BoardRow, PrototypeRow, SectionRef } from './repositories/aiToolsPrototype.js';
+export { deleteAiChunks, listAiChunkFingerprints, upsertAiChunk, findIndexedAiChunk, hasProjectAiChunks, listEndpointKnowledgeSourceIds, listProjectAiChunkMetas, listProjectIndexedChunks, countProjectAiChunks, deleteDirtyAiSource, findKnowledgeSource, listAnalysisKnowledgeSources, listDirtyAiSources, listProjectAiChunkFingerprints, listProjectKnowledgeSources } from './repositories/aiRag.js';
+export type { AiSourceDocument, SourceType, IndexedAiChunkRow } from './repositories/aiRag.js';
+export { clearCorruptAiChunkEmbedding, countQueuedAiChunks, deleteAiVectorJob, findAiVectorJob, listAiVectorJobs, listLegacyJsonVectorChunks, markAiVectorJobFailedForRetry, requeueErrorAiChunks, resetInterruptedAiVectorJobs, setAiChunkBinaryVector, findLatestAiVectorJob, getAiChunkStatusCounts, countPendingAiChunks, deleteFailedAiVectorJobsExcept, insertAiVectorJob, listPendingAiChunks, markAiVectorJobCompleted, markAiVectorJobFailed, markAiVectorJobProgress, markAiVectorJobRunning, resetAiChunkEmbeddings, setAiChunkEmbeddingError, setAiChunkEmbeddingReady, setAiChunksEmbeddingStatus } from './repositories/aiVectorJobs.js';
+export { getAiDefectRelations, listAiExecRecords, listAiRequirementPoints, listAiRoundExecRows, listAiRoundExecStats, queryAiCasePage, searchAiDefects, getAiProjectStats, listAiCaseComments, listAiDuplicateCaseGroups, listAiDuplicateCaseRows, searchAiDuplicateDefects } from './repositories/aiToolsQuery.js';
+export { clearCasesModuleForModules, deleteModuleRows, restoreCaseWithUpdatedAt, moveAgentCaseSync, updateAgentCaseSync } from './repositories/aiToolsWrite.js';
+export { normalizeGenerationPoint, resolveGenerationTargets, type GenerationTargets } from './services/caseGenerationTargets.js';
+export {
+  FINDING_WRITABLE_FIELDS, buildImprovePrompt, detectDraftPlaceholders, draftFromModel, isRegisteredFindingCode, writableFieldsFor,
+  type DraftPlaceholder, type ImproveDraft, type ImproveDraftResult, type ImproveFieldKey, type ImproveFindingInput,
+} from './services/caseImprove.js';

@@ -1,0 +1,997 @@
+/* AI 工作区使用内部滚动，避免 Tabs 与页面滚动竞争高度。 */
+.ai-page-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 吸顶页头：与页面底色同色的通透条，内容从下方滑过即可，不再画白底分隔线。
+   吸顶元素必须用不透明底色：backdrop-filter 会在滚动时逐帧重新模糊整块内容。 */
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 calc(-1 * var(--page-gutter)) 20px;
+  padding: 16px var(--page-gutter) 10px;
+  background: var(--bg);
+  border-bottom: 0;
+}
+
+.page-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.page-sub {
+  color: var(--text-2);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.card-panel {
+  background: var(--card);
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* Shared page rhythm: section shells own their horizontal inset while tables
+   may intentionally bleed to a card edge. */
+.page-section {
+  margin-bottom: 20px;
+}
+
+.page-section:last-child {
+  margin-bottom: 0;
+}
+
+.content-panel {
+  padding: var(--panel-pad);
+}
+
+.card-panel + .card-panel {
+  margin-top: 16px;
+}
+
+/* 顶部筛选条统一规范：控件等高对齐（默认 32px，含 small 按钮） */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-bar .ant-btn,
+.filter-bar .ant-btn-sm {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+  padding-inline: 12px;
+  font-size: 14px;
+}
+
+.filter-bar .filter-bar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+/* 统计面板：Grid 布局强制同排等高（比 flex stretch 更可靠） */
+.stats-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats-panels .card-panel + .card-panel {
+  margin-top: 0;
+}
+
+/* 统计面板：两栏等高（grid 拉伸）+ 固定 400px 视口，内部各自滚动、分页钉底。
+   卡片里只放一张表（端汇总已改为芯片行）；flex 链路必须贯穿到 .ant-table-body，
+   让表体高度由剩余空间决定并在内部滚动——否则表体溢出盒子会盖住分页。 */
+.stat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.stat-panel > h4 {
+  flex: none;
+  margin: 0 0 12px;
+}
+
+/* 端汇总芯片行：替代原先的按端小表，避免卡片内叠两张表互相挤压 */
+.stat-panel .endpoint-chip-row {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.endpoint-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.endpoint-chip-name {
+  font-size: 12px;
+  color: #8a8f98;
+}
+
+.endpoint-chip-rate {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.endpoint-chip-meta {
+  font-size: 12px;
+  color: #8a8f98;
+}
+
+/* Both statistic panels share one content frame. ResizableTable's outer
+   shell must stretch just like the unexecuted-case list instead of shrinking
+   to the number of visible rows. */
+.stat-panel > .global-table-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0;
+}
+
+.stat-panel > .global-table-shell .ant-table-wrapper,
+.stat-panel > .global-table-shell .ant-spin-nested-loading,
+.stat-panel > .global-table-shell .ant-spin-container,
+.stat-panel > .global-table-shell .ant-table,
+.stat-panel > .global-table-shell .ant-table-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* scroll.y 写在表体上的行内 max-height 让位给 flex 链路（作者 !important 覆盖行内样式），
+   可滚动高度交给剩余空间决定 */
+.stat-panel > .global-table-shell .ant-table-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none !important;
+  scrollbar-width: thin;
+}
+
+.stat-panel .ant-table-wrapper .ant-pagination {
+  flex: none;
+  padding-top: 10px;
+  border-top: 1px solid #f0f1f4;
+  margin-top: 8px;
+}
+
+/* 轮次趋势图：柱体高度/目标线均按百分比定位，顶部预留 20px 给 100% 的数值标签。
+   names 行与 plot 行共用同一条 flex 公式（padding/gap/min-max width）保证列对齐。 */
+.trend-body {
+  padding: 4px var(--ui-card-pad) 16px;
+}
+
+.trend-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 150px;
+  padding: 20px 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  overflow-x: auto;
+}
+
+/* 仅统计页的轮次趋势列需要 56px 下限；不能写成全局 .trend-col，
+   否则会命中概览页缺陷趋势（14 列被撑到 862px 并冲出卡片）。 */
+.trend-plot .trend-col {
+  position: relative;
+  flex: 1;
+  min-width: 56px;
+  max-width: 150px;
+  height: 100%;
+}
+
+.trend-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+}
+
+.trend-value {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+.trend-target {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #d98e32;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trend-target span {
+  position: absolute;
+  top: -20px;
+  right: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #d98e32;
+}
+
+.trend-names {
+  display: flex;
+  gap: 16px;
+  padding: 8px 8px 0;
+}
+
+.trend-names > span {
+  flex: 1;
+  min-width: 56px;
+  max-width: 150px;
+  overflow: hidden;
+  text-align: center;
+  font-size: 12px;
+  color: #8a8f98;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trend-hint {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.trend-delta {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trend-delta-up { color: #2e8b57; }
+.trend-delta-down { color: #c0392b; }
+.trend-delta-flat { color: #8a8f98; }
+
+/* 列表：内容区滚动 + 分页固定在底部 */
+.stat-panel .stat-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -4px -4px;
+  padding: 0 4px 4px;
+}
+
+.stat-panel .stat-panel-foot {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  border-top: 1px solid #f0f1f4;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.stat-card .num {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat-card .label {
+  color: var(--text-2);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* 版本统计条：单容器内分隔，替代碎片卡片 */
+.v-stats {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.v-stat {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 16px 24px;
+}
+
+.v-stat + .v-stat {
+  border-left: 1px solid var(--border);
+}
+
+.v-stat .num {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-stat .lbl {
+  color: var(--text-2);
+  font-size: 12px;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+/* 表格卡片：表格贴边，圆角裁剪 */
+.table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Every ResizableTable uses this shell, so table spacing is independent of
+   which page or parent panel renders it. Existing table-card wrappers remain
+   borderless around the shell to avoid double borders and double gutters. */
+.global-table-shell {
+  width: 100%;
+  min-width: 0;
+  margin: var(--table-block-gap) 0;
+  overflow-x: auto;
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  background: var(--card);
+}
+
+.table-card > .global-table-shell {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.global-table-shell .ant-table-wrapper {
+  min-width: 0;
+}
+
+.global-table-shell .ant-table-thead > tr > th,
+.global-table-shell .ant-table-tbody > tr > td {
+  padding-inline: var(--table-cell-gutter);
+}
+
+.global-table-shell .ant-table-thead > tr > th.ant-table-selection-column,
+.global-table-shell .ant-table-tbody > tr > td.ant-table-selection-column {
+  padding-inline: var(--table-cell-gutter) !important;
+}
+
+.global-table-shell .ant-table-thead > tr > th:first-child,
+.global-table-shell .ant-table-tbody > tr > td:first-child,
+.global-table-shell .ant-table-cell-fix-left:first-child {
+  padding-left: var(--table-cell-gutter) !important;
+}
+
+.global-table-shell .ant-table-thead > tr > th:last-child,
+.global-table-shell .ant-table-tbody > tr > td:last-child {
+  padding-right: var(--table-cell-gutter) !important;
+}
+
+.global-table-shell .ant-table-thead > tr > th.resizable-header-cell {
+  position: relative;
+  cursor: col-resize;
+}
+
+.global-table-shell .ant-table-thead > tr > th.resizable-header-cell::after {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  bottom: 7px;
+  width: 1px;
+  background: transparent;
+  content: '';
+  pointer-events: none;
+  transition: background-color 120ms ease;
+  z-index: 2;
+}
+
+.global-table-shell .ant-table-thead > tr > th.resizable-header-cell:hover::after {
+  background: #aebbd0;
+}
+
+.workspace-section > .global-table-shell {
+  width: calc(100% - (var(--panel-pad) * 2));
+  margin: 0 var(--panel-pad) var(--panel-pad);
+}
+
+.card-panel > .global-table-shell,
+.stat-panel > .global-table-shell {
+  width: 100%;
+  margin: 0;
+}
+
+body.table-column-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.table-card .ant-table-row-selected > td {
+  background: #f0f4fa;
+}
+
+/* 执行页 */
+.exec-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.exec-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.exec-main {
+  flex: 1;
+  overflow: auto;
+  padding: 28px 40px;
+}
+
+.exec-case-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+}
+
+.exec-step {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--text);
+}
+
+.exec-step .idx {
+  color: var(--text-2);
+  flex: none;
+  width: 18px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-result-bar {
+  display: flex;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  justify-content: center;
+}
+
+.exec-result-btn {
+  min-width: 110px;
+  height: 40px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* 执行历史：按审计流水展示，记录信息在一行内可扫读。 */
+.exec-history {
+  margin-top: 20px;
+  padding: 0 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.exec-history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+}
+
+.exec-history-head h3 {
+  margin: 0 0 3px;
+  color: #2f3d50;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.exec-history-head span {
+  color: #748195;
+  font-size: 12px;
+}
+
+.exec-history-list {
+  border-top: 1px solid #edf0f3;
+}
+
+.exec-history-row {
+  border-bottom: 1px solid #edf0f3;
+  cursor: pointer;
+}
+
+.exec-history-row:hover {
+  background: #fafbfc;
+}
+
+.exec-history-row:focus-visible {
+  outline: 2px solid #7e9dcc;
+  outline-offset: -2px;
+}
+
+.exec-history-summary {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 104px minmax(120px, 1fr) minmax(100px, 1fr) 144px 56px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  color: #4f5f73;
+  font-size: 13px;
+}
+
+.exec-history-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.exec-history-result .ant-badge-status-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.exec-history-executor {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #40516a;
+}
+
+.exec-history-version {
+  min-width: 0;
+  overflow: hidden;
+  color: #52657f;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exec-history-time,
+.exec-history-duration {
+  color: #728095;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exec-history-duration {
+  text-align: right;
+}
+
+.exec-history-summary .ant-btn {
+  justify-self: end;
+}
+
+.exec-history-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #e9edf2;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+.exec-history-note-indicator {
+  color: #66758a;
+  font-size: 12px;
+}
+
+.exec-history-defect {
+  width: fit-content;
+  color: #365d97;
+  font-size: 12px;
+}
+
+.exec-note-preview img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(320px, 42vh);
+  margin: 8px 0;
+  object-fit: contain;
+  border: 1px solid #e0e6ee;
+  border-radius: 6px;
+  background: #f1f4f7;
+  cursor: zoom-in;
+}
+
+.exec-history-empty {
+  margin: 24px 0 32px;
+}
+
+.exec-record-modal-section {
+  margin-top: 18px;
+}
+
+.exec-record-modal-label {
+  margin-bottom: 8px;
+  color: #40516a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.exec-record-modal-note {
+  min-height: 80px;
+  padding: 12px 14px;
+  border: 1px solid #e4e7ec;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+.exec-record-modal-note img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(560px, 68vh);
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #e0e6ee;
+  background: #f1f4f7;
+  cursor: zoom-in;
+}
+
+.exec-record-modal-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exec-record-modal-attachments img {
+  display: block;
+  max-width: min(100%, 260px);
+  max-height: 220px;
+  object-fit: contain;
+  border: 1px solid #e4e7ec;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+/* 执行记录：结果统计为可点击筛选芯片（放在执行流水区块头右侧），替代独立的统计行与结果下拉 */
+.result-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.result-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--card);
+  font-size: 13px;
+  line-height: 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.result-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.result-chip b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-chip:hover {
+  border-color: #2f4a7d;
+}
+
+.result-chip.active {
+  background: #eef3fa;
+  border-color: #2f4a7d;
+  color: #2f4a7d;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .exec-history-summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    padding: 10px 0;
+  }
+
+  .exec-history {
+    padding-inline: 16px;
+  }
+
+  .exec-history-result,
+  .exec-history-executor {
+    min-width: 0;
+  }
+
+  .exec-history-version,
+  .exec-history-executor {
+    grid-column: 1 / -1;
+  }
+
+  .exec-history-time {
+    grid-column: 1;
+  }
+
+  .exec-history-duration {
+    grid-column: 2;
+  }
+
+  .exec-history-summary .ant-btn {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* 执行页用例抽屉：作为任务导航而非压缩数据表。 */
+.exec-case-drawer .ant-drawer-header {
+  padding: 16px 20px;
+}
+
+.exec-case-drawer .ant-drawer-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.exec-case-drawer .ant-drawer-footer {
+  padding: 12px 20px;
+  border-top-color: var(--border);
+}
+
+.exec-drawer-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text);
+}
+
+.exec-drawer-title b {
+  color: #2f4a7d;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-drawer-progress {
+  color: #657488;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-drawer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  background: #fafbfc;
+}
+
+.exec-drawer-controls .ant-input-search {
+  min-width: 0;
+  flex: 1;
+}
+
+.exec-drawer-controls .ant-select {
+  width: 138px;
+  flex: none;
+}
+
+/* 模块执行范围独占一行：多选标签可能较长，不与搜索/状态挤同一行。 */
+.exec-drawer-controls .exec-drawer-module-select {
+  min-width: 0;
+  width: auto;
+  flex: 1 1 100%;
+}
+
+.exec-drawer-list {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 12px 16px;
+}
+
+.exec-drawer-case {
+  display: grid;
+  grid-template-columns: auto 32px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 11px 8px;
+  border-bottom: 1px solid #edf0f3;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 150ms ease;
+}
+
+.exec-drawer-case.read-only {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+}
+
+.exec-drawer-case:hover {
+  background: #f6f8fb;
+}
+
+.exec-drawer-case.active {
+  background: #eef3fa;
+}
+
+.exec-drawer-case:focus-visible {
+  box-shadow: inset 0 0 0 2px #6d8fc1;
+}
+
+.exec-drawer-case .ant-checkbox-wrapper {
+  margin-top: 3px;
+}
+
+.exec-drawer-index {
+  padding-top: 2px;
+  color: #7a8797;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.exec-drawer-case-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exec-drawer-case-title {
+  color: #273548;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.exec-drawer-case-meta {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  color: #758195;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.exec-drawer-case-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exec-drawer-case-meta span:first-child {
+  flex: none;
+  max-width: 110px;
+}
+
+.exec-drawer-endpoint {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.exec-drawer-case-meta span:last-child {
+  flex: 1;
+}
+
+.exec-drawer-case-state {
+  min-width: 52px;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.exec-drawer-case-state .ant-tag {
+  margin-inline-end: 0;
+}
+
+.exec-result-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.exec-result-state .ant-badge-status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.exec-drawer-batch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.exec-drawer-batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .exec-case-drawer .ant-drawer-content-wrapper {
+    width: 100% !important;
+  }
+
+  .exec-drawer-controls {
+    flex-wrap: wrap;
+  }
+
+  .exec-drawer-controls .ant-input-search,
+  .exec-drawer-controls .ant-select {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+

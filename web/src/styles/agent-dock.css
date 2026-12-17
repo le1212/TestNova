@@ -1,0 +1,169 @@
+/* 悬浮 AI 助手入口（AgentDock）：按钮 + 抽屉。 */
+/* 按钮默认吸附右侧边缘；位置由组件内联样式（left/top）控制，这里只负责外观与状态。 */
+
+.agent-dock-btn {
+  position: fixed;
+  /* 低于 antd Drawer（1000）与通知抽屉，避免盖住更重要的浮层 */
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 4px 12px rgba(37, 49, 67, 0.16);
+  cursor: grab;
+  /* 指针拖动所需：屏蔽触摸滚动与长按选中 */
+  touch-action: none;
+  user-select: none;
+  opacity: 1;
+  /* 闲置吸附回位时位置平滑过渡；拖动态由 .is-dragging 关闭位移过渡保证 1:1 跟手 */
+  transition: opacity 0.25s ease, box-shadow 0.25s ease, left 0.3s ease, top 0.3s ease;
+}
+
+.agent-dock-btn:hover,
+.agent-dock-btn:focus-visible {
+  box-shadow: 0 6px 16px rgba(46, 107, 230, 0.24);
+  opacity: 1;
+}
+
+/* 闲置半透明：悬停即恢复（状态由组件按 10s 无交互切换） */
+.agent-dock-btn.is-dimmed {
+  opacity: 0.4;
+}
+
+/* 抽屉打开期间按钮需浮在抽屉（antd z-index 1000）之上，保证可点击开合；位置由组件吸附到抽屉左缘 */
+.agent-dock-btn.is-open {
+  z-index: 1001;
+}
+
+.agent-dock-btn.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 8px 20px rgba(37, 49, 67, 0.28);
+  /* 拖动中关闭位移过渡，保证 1:1 跟手 */
+  transition: opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 会话进行中：呼吸光环提示 Agent 正在工作 */
+.agent-dock-btn.is-running {
+  animation: agent-dock-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes agent-dock-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 12px rgba(46, 107, 230, 0.32);
+  }
+
+  50% {
+    box-shadow: 0 4px 12px rgba(46, 107, 230, 0.08);
+  }
+}
+
+/* 未读回复徽标：抽屉关闭期间产生新回复时点亮（10px 圆点内缩 2px，避免遮挡小球主体） */
+.agent-dock-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+/* ---------- 抽屉：覆盖式，不遮罩，页面仍可交互 ---------- */
+
+.agent-drawer .ant-drawer-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.agent-drawer-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* antd 抽屉标题容器默认 min-width:auto，长标题会把头部撑出抽屉，必须在此收敛 */
+.agent-drawer .ant-drawer-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.agent-drawer-title strong {
+  flex: none;
+  color: var(--ink-strong);
+  font-size: 15px;
+}
+
+/* 上下文徽标：长用例标题收敛为省略号，完整值靠 title 兜底 */
+.agent-drawer-context {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-drawer-title .ant-btn {
+  flex: none;
+  margin-left: auto;
+}
+
+.agent-drawer-messages {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.agent-drawer-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-7);
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.agent-drawer-input {
+  flex: none;
+  padding: var(--space-3);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* 输入区收窄为两行起步，适配抽屉宽度 */
+.agent-drawer-textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 20px;
+  font-family: inherit;
+}
+
+.agent-drawer-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.agent-drawer-textarea:disabled {
+  cursor: not-allowed;
+}

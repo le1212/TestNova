@@ -1,0 +1,525 @@
+/* 我的工作台：焦点式布局，全部复用全局设计令牌（无描边卡片 / 弥散阴影 / 内嵌瓦片淡底）。 */
+
+.my-workspace-page .page-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.ws-header-subtitle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ws-role-tag {
+  margin-inline: 2px 4px;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.ws-header-divider {
+  color: var(--border);
+}
+
+.ws-stale-alert {
+  margin-bottom: 0;
+}
+
+/* 页头与卡片的间距由 .page-main gap 统一提供，避免堆叠拥挤 */
+.ws-metrics {
+  margin-bottom: 0;
+}
+
+.ws-delta {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ---- 焦点区 ---- */
+.ws-focus {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--ui-card-pad);
+  border-radius: var(--panel-radius);
+  background: linear-gradient(112deg, var(--primary-soft) 0%, #f8fbff 58%, var(--card) 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.ws-focus-eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.ws-focus-intro h3 {
+  margin: 8px 0 6px;
+  color: var(--ink-strong);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.ws-focus-intro p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ws-focus-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.ws-focus-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ws-focus-card:hover,
+.ws-focus-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  outline: none;
+}
+
+.ws-focus-card-label {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.ws-focus-card-value {
+  color: var(--ink-strong);
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ws-focus-card-hint {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ws-focus-card.is-warning .ws-focus-card-value {
+  color: var(--warning);
+}
+
+.ws-focus-card.is-danger .ws-focus-card-value {
+  color: var(--danger);
+}
+
+.ws-focus-card.is-muted .ws-focus-card-value {
+  color: var(--text-2);
+}
+
+.ws-focus-card.is-primary .ws-focus-card-value {
+  color: var(--primary);
+}
+
+/* ---- 主区两列 ---- */
+.ws-primary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  /* 等高拉伸：避免左短右长时左下出现大片灰底空白 */
+  align-items: stretch;
+  gap: var(--section-gap);
+}
+
+.ws-side-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.ws-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* 待办面板随左列拉伸，空态与列表在剩余空间内呼吸，不再顶死固定高度 */
+.ws-todo-panel {
+  flex: 1;
+}
+
+.ws-todo-panel .ws-panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 空态在面板剩余空间内垂直居中，避免"小图标 + 大空白头重脚轻" */
+.ws-todo-panel .ws-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.ws-panel .workspace-section-head {
+  align-items: center;
+}
+
+.ws-panel-count {
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ws-panel-body {
+  position: relative;
+  padding: 0 var(--ui-card-pad);
+}
+
+/* 用例列表固定高度内滚，避免右列无界增长把活动区推得过远 */
+.ws-cases-panel .ws-panel-body {
+  max-height: 380px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.ws-cases-panel .ws-panel-body::-webkit-scrollbar {
+  display: none;
+}
+
+.ws-panel-body.is-loading {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ws-inline-loading {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: var(--space-3) 0;
+  background: var(--card);
+}
+
+.ws-empty {
+  margin: var(--space-5) 0;
+}
+
+.ws-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--ui-card-pad) var(--space-1);
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* ---- 分段 chips ---- */
+.ws-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--ui-card-pad) var(--space-3);
+}
+
+.ws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 12px;
+  /* 显式行高消除 <b> 数字字重造成的基线抖动，保证 chips 顶边对齐 */
+  line-height: 1;
+  vertical-align: top;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.ws-chip b {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.ws-chip:hover,
+.ws-chip:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+  outline: none;
+}
+
+.ws-chip.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---- 待办行 ---- */
+.ws-todo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 68px;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.ws-todo-row:hover,
+.ws-todo-row:focus-visible {
+  background: var(--ui-surface-muted);
+  outline: none;
+}
+
+.ws-todo-main {
+  min-width: 0;
+}
+
+.ws-todo-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink-strong);
+  font-size: 13px;
+}
+
+.ws-todo-title .mono {
+  flex: none;
+  color: var(--primary);
+}
+
+.ws-todo-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-todo-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ws-todo-meta .ant-tag {
+  margin-inline-end: 2px;
+}
+
+.ws-dot {
+  color: var(--border);
+}
+
+.ws-due.is-overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.ws-due.is-due_soon {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ---- 我的用例 ---- */
+.ws-case-list {
+  padding: 0 var(--ui-card-pad);
+}
+
+.ws-case-list .ant-list-item {
+  padding: 10px 4px;
+  cursor: pointer;
+}
+
+.ws-case-list .ant-list-item:hover,
+.ws-case-list .ant-list-item:focus-visible {
+  background: var(--ui-surface-muted);
+  outline: none;
+}
+
+.ws-case-title {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+  color: var(--ink-strong);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-case-title .mono {
+  flex: none;
+  color: var(--primary);
+}
+
+.ws-case-meta {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+/* ---- 协作动态 ---- */
+
+.ws-activity-body {
+  min-height: 200px;
+}
+
+.ws-activity-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.ws-activity-row:hover,
+.ws-activity-row:focus-visible {
+  background: var(--ui-surface-muted);
+  outline: none;
+}
+
+.ws-activity-row.is-unread {
+  background: #f7faff;
+}
+
+.ws-activity-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ws-activity-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.ws-activity-title {
+  overflow: hidden;
+  color: var(--ink-strong);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-activity-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.ws-activity-meta .ant-tag {
+  margin-inline-end: 0;
+}
+
+.ws-activity-meta-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-activity-row time {
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ws-unread-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ---- 快速流转弹窗 ---- */
+.ws-transition-target {
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-transition-error {
+  margin-bottom: var(--space-3);
+}
+
+.ws-transition-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 1400px) {
+  .ws-primary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-side-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .ws-focus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-side-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

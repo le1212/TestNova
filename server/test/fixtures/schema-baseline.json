@@ -1,0 +1,796 @@
+{
+  "objects": [
+    {
+      "type": "index",
+      "name": "idx_ai_attachments_owner",
+      "tblName": "ai_attachments",
+      "sql": "CREATE INDEX idx_ai_attachments_owner ON ai_attachments(owner_user_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_attachments_task",
+      "tblName": "ai_attachments",
+      "sql": "CREATE INDEX idx_ai_attachments_task ON ai_attachments(task_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_chunks_lookup",
+      "tblName": "ai_chunks",
+      "sql": "CREATE INDEX idx_ai_chunks_lookup ON ai_chunks(project_id, source_type, source_id, chunk_index)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_chunks_project",
+      "tblName": "ai_chunks",
+      "sql": "CREATE INDEX idx_ai_chunks_project ON ai_chunks(project_id, source_type, source_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_chunks_status",
+      "tblName": "ai_chunks",
+      "sql": "CREATE INDEX idx_ai_chunks_status ON ai_chunks(embedding_status, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_memory_project",
+      "tblName": "ai_memory",
+      "sql": "CREATE INDEX idx_ai_memory_project ON ai_memory(project_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_tasks_project",
+      "tblName": "ai_tasks",
+      "sql": "CREATE INDEX idx_ai_tasks_project ON ai_tasks(project_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_vector_jobs_project",
+      "tblName": "ai_vector_jobs",
+      "sql": "CREATE INDEX idx_ai_vector_jobs_project ON ai_vector_jobs(project_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_work_messages_task",
+      "tblName": "ai_work_messages",
+      "sql": "CREATE INDEX idx_ai_work_messages_task ON ai_work_messages(task_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_ai_work_tasks_project",
+      "tblName": "ai_work_tasks",
+      "sql": "CREATE INDEX idx_ai_work_tasks_project ON ai_work_tasks(project_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_api_cases_project",
+      "tblName": "api_cases",
+      "sql": "CREATE INDEX idx_api_cases_project ON api_cases(project_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_api_history_project",
+      "tblName": "api_history",
+      "sql": "CREATE INDEX idx_api_history_project ON api_history(project_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_case_links_scenario",
+      "tblName": "automation_case_links",
+      "sql": "CREATE INDEX idx_automation_case_links_scenario ON automation_case_links(scenario_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_env_project",
+      "tblName": "automation_environments",
+      "sql": "CREATE INDEX idx_automation_env_project ON automation_environments(project_id, name)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_items_run",
+      "tblName": "automation_run_items",
+      "sql": "CREATE INDEX idx_automation_items_run ON automation_run_items(run_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_runs_project",
+      "tblName": "automation_runs",
+      "sql": "CREATE INDEX idx_automation_runs_project ON automation_runs(project_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenario_artifacts_attempt",
+      "tblName": "automation_scenario_artifacts",
+      "sql": "CREATE INDEX idx_automation_scenario_artifacts_attempt ON automation_scenario_artifacts(attempt_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenario_attempts_item",
+      "tblName": "automation_scenario_attempts",
+      "sql": "CREATE INDEX idx_automation_scenario_attempts_item ON automation_scenario_attempts(run_item_id, attempt_no)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenario_items_run",
+      "tblName": "automation_scenario_run_items",
+      "sql": "CREATE INDEX idx_automation_scenario_items_run ON automation_scenario_run_items(run_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenario_items_scenario",
+      "tblName": "automation_scenario_run_items",
+      "sql": "CREATE INDEX idx_automation_scenario_items_scenario ON automation_scenario_run_items(scenario_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenario_revisions_scenario",
+      "tblName": "automation_scenario_revisions",
+      "sql": "CREATE INDEX idx_automation_scenario_revisions_scenario ON automation_scenario_revisions(scenario_id, version_no DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenario_runs_project",
+      "tblName": "automation_scenario_runs",
+      "sql": "CREATE INDEX idx_automation_scenario_runs_project ON automation_scenario_runs(project_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_automation_scenarios_project",
+      "tblName": "automation_scenarios",
+      "sql": "CREATE INDEX idx_automation_scenarios_project ON automation_scenarios(project_id, format, status, updated_at DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_business_domains_project",
+      "tblName": "business_domains",
+      "sql": "CREATE INDEX idx_business_domains_project ON business_domains(project_id, sort, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_case_action_logs_case",
+      "tblName": "case_action_logs",
+      "sql": "CREATE INDEX idx_case_action_logs_case ON case_action_logs(case_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_case_ai_optimizations_lookup",
+      "tblName": "case_ai_optimizations",
+      "sql": "CREATE INDEX idx_case_ai_optimizations_lookup ON case_ai_optimizations(project_id, case_id, input_hash, source_hash)"
+    },
+    {
+      "type": "index",
+      "name": "idx_case_comments_case",
+      "tblName": "case_comments",
+      "sql": "CREATE INDEX idx_case_comments_case ON case_comments(case_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_case_insight_users_user",
+      "tblName": "case_insight_users",
+      "sql": "CREATE INDEX idx_case_insight_users_user ON case_insight_users(user_id, last_seen_at DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_case_insights_case",
+      "tblName": "case_insights",
+      "sql": "CREATE INDEX idx_case_insights_case ON case_insights(case_id, updated_at DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_case_insights_project",
+      "tblName": "case_insights",
+      "sql": "CREATE INDEX idx_case_insights_project ON case_insights(project_id, updated_at DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_cases_module",
+      "tblName": "cases",
+      "sql": "CREATE INDEX idx_cases_module ON cases(module_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_cases_project",
+      "tblName": "cases",
+      "sql": "CREATE INDEX idx_cases_project ON cases(project_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_cases_title",
+      "tblName": "cases",
+      "sql": "CREATE INDEX idx_cases_title ON cases(title)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_ai_suggestions",
+      "tblName": "defect_ai_suggestions",
+      "sql": "CREATE INDEX idx_defect_ai_suggestions ON defect_ai_suggestions(defect_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_cases_case",
+      "tblName": "defect_cases",
+      "sql": "CREATE INDEX idx_defect_cases_case ON defect_cases(case_id, defect_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_comments",
+      "tblName": "defect_comments",
+      "sql": "CREATE INDEX idx_defect_comments ON defect_comments(defect_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_events",
+      "tblName": "defect_events",
+      "sql": "CREATE INDEX idx_defect_events ON defect_events(defect_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_exec_records_record",
+      "tblName": "defect_exec_records",
+      "sql": "CREATE INDEX idx_defect_exec_records_record ON defect_exec_records(exec_record_id, defect_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_requirements_req",
+      "tblName": "defect_requirements",
+      "sql": "CREATE INDEX idx_defect_requirements_req ON defect_requirements(requirement_id, requirement_point_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_shares_defect",
+      "tblName": "defect_shares",
+      "sql": "CREATE INDEX idx_defect_shares_defect ON defect_shares(defect_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_templates_project",
+      "tblName": "defect_templates",
+      "sql": "CREATE INDEX idx_defect_templates_project ON defect_templates(project_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_versions_version",
+      "tblName": "defect_versions",
+      "sql": "CREATE INDEX idx_defect_versions_version ON defect_versions(version_id, defect_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defect_watchers_user",
+      "tblName": "defect_watchers",
+      "sql": "CREATE INDEX idx_defect_watchers_user ON defect_watchers(user_id, defect_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defects_assignee",
+      "tblName": "defects",
+      "sql": "CREATE INDEX idx_defects_assignee ON defects(assignee_user_id, status)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defects_project",
+      "tblName": "defects",
+      "sql": "CREATE INDEX idx_defects_project ON defects(project_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_defects_status",
+      "tblName": "defects",
+      "sql": "CREATE INDEX idx_defects_status ON defects(project_id, status, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_notifications_case",
+      "tblName": "notifications",
+      "sql": "CREATE INDEX idx_notifications_case ON notifications(case_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_notifications_defect",
+      "tblName": "notifications",
+      "sql": "CREATE INDEX idx_notifications_defect ON notifications(defect_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_notifications_user",
+      "tblName": "notifications",
+      "sql": "CREATE INDEX idx_notifications_user ON notifications(user_id, read_at, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_project_endpoints_project",
+      "tblName": "project_endpoints",
+      "sql": "CREATE INDEX idx_project_endpoints_project ON project_endpoints(project_id, sort, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_records_case",
+      "tblName": "exec_records",
+      "sql": "CREATE INDEX idx_records_case ON exec_records(case_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_records_round",
+      "tblName": "exec_records",
+      "sql": "CREATE INDEX idx_records_round ON exec_records(round_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_records_round_case_latest",
+      "tblName": "exec_records",
+      "sql": "CREATE INDEX idx_records_round_case_latest ON exec_records(round_id, case_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_records_version",
+      "tblName": "exec_records",
+      "sql": "CREATE INDEX idx_records_version ON exec_records(version_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_records_version_case_latest",
+      "tblName": "exec_records",
+      "sql": "CREATE INDEX idx_records_version_case_latest ON exec_records(version_id, case_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_reports_project",
+      "tblName": "reports",
+      "sql": "CREATE INDEX idx_reports_project ON reports(project_id, updated_at)"
+    },
+    {
+      "type": "index",
+      "name": "idx_req_comments",
+      "tblName": "req_comments",
+      "sql": "CREATE INDEX idx_req_comments ON req_comments(point_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_req_point_ai_hash",
+      "tblName": "requirement_point_ai_analysis",
+      "sql": "CREATE INDEX idx_req_point_ai_hash ON requirement_point_ai_analysis(requirement_point_id, source_hash)"
+    },
+    {
+      "type": "index",
+      "name": "idx_req_point_ai_project",
+      "tblName": "requirement_point_ai_analysis",
+      "sql": "CREATE INDEX idx_req_point_ai_project ON requirement_point_ai_analysis(project_id, requirement_id, requirement_point_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_req_points",
+      "tblName": "requirement_points",
+      "sql": "CREATE INDEX idx_req_points ON requirement_points(requirement_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_req_project",
+      "tblName": "requirements",
+      "sql": "CREATE INDEX idx_req_project ON requirements(project_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_round_cases_round",
+      "tblName": "round_cases",
+      "sql": "CREATE INDEX idx_round_cases_round ON round_cases(round_id, sort, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_rounds_version",
+      "tblName": "rounds",
+      "sql": "CREATE INDEX idx_rounds_version ON rounds(version_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_skill_files_skill",
+      "tblName": "skill_files",
+      "sql": "CREATE INDEX idx_skill_files_skill ON skill_files(skill_id, path)"
+    },
+    {
+      "type": "index",
+      "name": "idx_test_points",
+      "tblName": "test_points",
+      "sql": "CREATE INDEX idx_test_points ON test_points(project_id, requirement_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_vc_version",
+      "tblName": "version_cases",
+      "sql": "CREATE INDEX idx_vc_version ON version_cases(version_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_version_case_assignments_assignee",
+      "tblName": "version_case_assignments",
+      "sql": "CREATE INDEX idx_version_case_assignments_assignee ON version_case_assignments(version_id, assignee_user_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_version_members_user",
+      "tblName": "version_members",
+      "sql": "CREATE INDEX idx_version_members_user ON version_members(user_id, version_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_versions_project",
+      "tblName": "versions",
+      "sql": "CREATE INDEX idx_versions_project ON versions(project_id)"
+    },
+    {
+      "type": "table",
+      "name": "ai_attachments",
+      "tblName": "ai_attachments",
+      "sql": "CREATE TABLE ai_attachments (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  owner_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  project_id INTEGER REFERENCES projects(id) ON DELETE SET NULL,\n  task_id INTEGER REFERENCES ai_work_tasks(id) ON DELETE SET NULL,\n  storage_key TEXT NOT NULL,\n  original_name TEXT NOT NULL DEFAULT '',\n  mime TEXT NOT NULL DEFAULT 'image/png',\n  size INTEGER NOT NULL DEFAULT 0,\n  width INTEGER,\n  height INTEGER,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_chunks",
+      "tblName": "ai_chunks",
+      "sql": "CREATE TABLE ai_chunks (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  source_type TEXT NOT NULL,\n  source_id INTEGER,\n  source_key TEXT NOT NULL UNIQUE,\n  title TEXT NOT NULL DEFAULT '',\n  content TEXT NOT NULL,\n  chunk_index INTEGER NOT NULL DEFAULT 0,\n  content_hash TEXT NOT NULL,\n  embedding TEXT,\n  embedding_vec BLOB,\n  embedding_model TEXT,\n  embedding_status TEXT NOT NULL DEFAULT 'pending',\n  embedding_error TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_memory",
+      "tblName": "ai_memory",
+      "sql": "CREATE TABLE ai_memory (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER,\n  owner_user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,\n  content TEXT NOT NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_tasks",
+      "tblName": "ai_tasks",
+      "sql": "CREATE TABLE ai_tasks (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER REFERENCES projects(id) ON DELETE CASCADE,\n  owner_user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,\n  created_by TEXT,\n  name TEXT NOT NULL,\n  type TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'running',\n  output TEXT NOT NULL DEFAULT '',\n  error TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  finished_at TEXT\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_todos",
+      "tblName": "ai_todos",
+      "sql": "CREATE TABLE ai_todos (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER,\n  owner_user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,\n  content TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'pending',\n  sort INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_vector_jobs",
+      "tblName": "ai_vector_jobs",
+      "sql": "CREATE TABLE ai_vector_jobs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  status TEXT NOT NULL DEFAULT 'queued',\n  total INTEGER NOT NULL DEFAULT 0,\n  completed INTEGER NOT NULL DEFAULT 0,\n  error TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  finished_at TEXT\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_work_messages",
+      "tblName": "ai_work_messages",
+      "sql": "CREATE TABLE ai_work_messages (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  task_id INTEGER NOT NULL REFERENCES ai_work_tasks(id) ON DELETE CASCADE,\n  role TEXT NOT NULL,\n  content TEXT NOT NULL DEFAULT '',\n  tool_calls TEXT NOT NULL DEFAULT '[]',\n  attachments TEXT NOT NULL DEFAULT '[]',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "ai_work_tasks",
+      "tblName": "ai_work_tasks",
+      "sql": "CREATE TABLE ai_work_tasks (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  owner_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  created_by TEXT,\n  title TEXT NOT NULL,\n  mode TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'running',\n  artifact_summary TEXT,\n  artifact_data TEXT NOT NULL DEFAULT '{}',\n  memory_summary TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  finished_at TEXT\n)"
+    },
+    {
+      "type": "table",
+      "name": "api_cases",
+      "tblName": "api_cases",
+      "sql": "CREATE TABLE api_cases (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  method TEXT NOT NULL DEFAULT 'GET',\n  url TEXT NOT NULL,\n  headers TEXT NOT NULL DEFAULT '[]',\n  body TEXT NOT NULL DEFAULT '',\n  body_type TEXT NOT NULL DEFAULT 'none',\n  description TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "api_history",
+      "tblName": "api_history",
+      "sql": "CREATE TABLE api_history (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  case_id INTEGER REFERENCES api_cases(id) ON DELETE SET NULL,\n  name TEXT,\n  method TEXT NOT NULL,\n  url TEXT NOT NULL,\n  status INTEGER,\n  duration_ms INTEGER NOT NULL DEFAULT 0,\n  response_size INTEGER NOT NULL DEFAULT 0,\n  response_preview TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "audit_logs",
+      "tblName": "audit_logs",
+      "sql": "CREATE TABLE audit_logs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user TEXT,\n  action TEXT NOT NULL,\n  target TEXT,\n  detail TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_case_links",
+      "tblName": "automation_case_links",
+      "sql": "CREATE TABLE automation_case_links (\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  scenario_id INTEGER NOT NULL REFERENCES automation_scenarios(id) ON DELETE CASCADE,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY(case_id, scenario_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_environments",
+      "tblName": "automation_environments",
+      "sql": "CREATE TABLE automation_environments (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  base_url TEXT NOT NULL DEFAULT '',\n  variables TEXT NOT NULL DEFAULT '{}',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(project_id, name)\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_run_items",
+      "tblName": "automation_run_items",
+      "sql": "CREATE TABLE automation_run_items (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  run_id INTEGER NOT NULL REFERENCES automation_runs(id) ON DELETE CASCADE,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  asset_id INTEGER,\n  revision_id INTEGER,\n  asset_type TEXT,\n  source_snapshot TEXT NOT NULL DEFAULT '',\n  status TEXT NOT NULL DEFAULT 'queued',\n  result TEXT,\n  duration_ms INTEGER NOT NULL DEFAULT 0,\n  error_message TEXT,\n  response_data TEXT NOT NULL DEFAULT '{}',\n  log_text TEXT NOT NULL DEFAULT '',\n  artifacts TEXT NOT NULL DEFAULT '[]',\n  started_at TEXT,\n  finished_at TEXT,\n  UNIQUE(run_id, case_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_runs",
+      "tblName": "automation_runs",
+      "sql": "CREATE TABLE automation_runs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  round_id INTEGER REFERENCES rounds(id) ON DELETE SET NULL,\n  trigger_type TEXT NOT NULL DEFAULT 'single' CHECK(trigger_type IN ('single','batch')),\n  status TEXT NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','running','completed','failed','cancelled')),\n  continue_on_failure INTEGER NOT NULL DEFAULT 1,\n  total_count INTEGER NOT NULL DEFAULT 0,\n  passed_count INTEGER NOT NULL DEFAULT 0,\n  failed_count INTEGER NOT NULL DEFAULT 0,\n  error_count INTEGER NOT NULL DEFAULT 0,\n  started_at TEXT,\n  finished_at TEXT,\n  created_by TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_scenario_artifacts",
+      "tblName": "automation_scenario_artifacts",
+      "sql": "CREATE TABLE automation_scenario_artifacts (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  attempt_id INTEGER NOT NULL REFERENCES automation_scenario_attempts(id) ON DELETE CASCADE,\n  kind TEXT NOT NULL CHECK(kind IN ('screenshot','trace')),\n  stored_name TEXT NOT NULL,\n  filename TEXT,\n  mime TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_scenario_attempts",
+      "tblName": "automation_scenario_attempts",
+      "sql": "CREATE TABLE automation_scenario_attempts (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  run_item_id INTEGER NOT NULL REFERENCES automation_scenario_run_items(id) ON DELETE CASCADE,\n  attempt_no INTEGER NOT NULL,\n  status TEXT NOT NULL DEFAULT 'running',\n  result TEXT,\n  duration_ms INTEGER NOT NULL DEFAULT 0,\n  error_message TEXT,\n  log_text TEXT NOT NULL DEFAULT '',\n  started_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  finished_at TEXT\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_scenario_revisions",
+      "tblName": "automation_scenario_revisions",
+      "sql": "CREATE TABLE automation_scenario_revisions (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  scenario_id INTEGER NOT NULL REFERENCES automation_scenarios(id) ON DELETE CASCADE,\n  version_no INTEGER NOT NULL,\n  source TEXT NOT NULL,\n  checksum TEXT NOT NULL,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(scenario_id, version_no)\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_scenario_run_items",
+      "tblName": "automation_scenario_run_items",
+      "sql": "CREATE TABLE automation_scenario_run_items (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  run_id INTEGER NOT NULL REFERENCES automation_scenario_runs(id) ON DELETE CASCADE,\n  scenario_id INTEGER REFERENCES automation_scenarios(id) ON DELETE SET NULL,\n  revision_id INTEGER REFERENCES automation_scenario_revisions(id) ON DELETE SET NULL,\n  format TEXT,\n  source_snapshot TEXT NOT NULL DEFAULT '',\n  status TEXT NOT NULL DEFAULT 'queued',\n  result TEXT,\n  duration_ms INTEGER NOT NULL DEFAULT 0,\n  error_message TEXT,\n  log_text TEXT NOT NULL DEFAULT '',\n  artifacts TEXT NOT NULL DEFAULT '[]',\n  started_at TEXT,\n  finished_at TEXT,\n  UNIQUE(run_id, scenario_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_scenario_runs",
+      "tblName": "automation_scenario_runs",
+      "sql": "CREATE TABLE automation_scenario_runs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  trigger_type TEXT NOT NULL DEFAULT 'single' CHECK(trigger_type IN ('single','batch')),\n  status TEXT NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','running','completed','failed','cancelled')),\n  continue_on_failure INTEGER NOT NULL DEFAULT 1,\n  environment_name TEXT NOT NULL DEFAULT '',\n  total_count INTEGER NOT NULL DEFAULT 0,\n  passed_count INTEGER NOT NULL DEFAULT 0,\n  failed_count INTEGER NOT NULL DEFAULT 0,\n  error_count INTEGER NOT NULL DEFAULT 0,\n  started_at TEXT,\n  finished_at TEXT,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "automation_scenarios",
+      "tblName": "automation_scenarios",
+      "sql": "CREATE TABLE automation_scenarios (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  description TEXT NOT NULL DEFAULT '',\n  format TEXT NOT NULL CHECK(format IN ('steps','script','api')),\n  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','retired')),\n  owner_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  timeout_ms INTEGER NOT NULL DEFAULT 60000,\n  legacy_ref TEXT UNIQUE,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "business_domains",
+      "tblName": "business_domains",
+      "sql": "CREATE TABLE business_domains (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  code TEXT,\n  endpoint_id INTEGER REFERENCES project_endpoints(id) ON DELETE SET NULL,\n  sort INTEGER NOT NULL DEFAULT 0,\n  enabled INTEGER NOT NULL DEFAULT 1,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(project_id, name)\n)"
+    },
+    {
+      "type": "table",
+      "name": "case_action_logs",
+      "tblName": "case_action_logs",
+      "sql": "CREATE TABLE case_action_logs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  user_name TEXT NOT NULL DEFAULT '',\n  action TEXT NOT NULL,\n  summary TEXT NOT NULL DEFAULT '',\n  changes TEXT NOT NULL DEFAULT '[]',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "case_ai_optimizations",
+      "tblName": "case_ai_optimizations",
+      "sql": "CREATE TABLE case_ai_optimizations (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  request_key TEXT NOT NULL UNIQUE,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  case_id INTEGER REFERENCES cases(id) ON DELETE CASCADE,\n  input_hash TEXT NOT NULL,\n  source_hash TEXT NOT NULL,\n  result_json TEXT NOT NULL,\n  model TEXT,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "case_comments",
+      "tblName": "case_comments",
+      "sql": "CREATE TABLE case_comments (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  user_name TEXT NOT NULL DEFAULT '',\n  content TEXT NOT NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "case_insight_users",
+      "tblName": "case_insight_users",
+      "sql": "CREATE TABLE case_insight_users (\n  insight_id INTEGER NOT NULL REFERENCES case_insights(id) ON DELETE CASCADE,\n  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  first_seen_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  last_seen_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (insight_id, user_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "case_insights",
+      "tblName": "case_insights",
+      "sql": "CREATE TABLE case_insights (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  content_hash TEXT NOT NULL,\n  result_json TEXT NOT NULL,\n  model TEXT,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(case_id, content_hash)\n)"
+    },
+    {
+      "type": "table",
+      "name": "cases",
+      "tblName": "cases",
+      "sql": "CREATE TABLE cases (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  external_id TEXT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  module_id INTEGER REFERENCES modules(id) ON DELETE SET NULL,\n  title TEXT NOT NULL,\n  priority TEXT NOT NULL DEFAULT 'P2',\n  type TEXT,\n  tags TEXT NOT NULL DEFAULT '[]',\n  precondition TEXT,\n  steps TEXT NOT NULL DEFAULT '[]',\n  expected TEXT,\n  author TEXT,\n  status TEXT NOT NULL DEFAULT 'draft',\n  custom TEXT NOT NULL DEFAULT '{}',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_ai_suggestions",
+      "tblName": "defect_ai_suggestions",
+      "sql": "CREATE TABLE defect_ai_suggestions (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  defect_id INTEGER REFERENCES defects(id) ON DELETE CASCADE,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  suggestion_type TEXT NOT NULL,\n  input_snapshot TEXT NOT NULL DEFAULT '{}',\n  output_json TEXT NOT NULL DEFAULT '{}',\n  model TEXT,\n  status TEXT NOT NULL DEFAULT 'draft',\n  applied_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  applied_at TEXT,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_cases",
+      "tblName": "defect_cases",
+      "sql": "CREATE TABLE defect_cases (\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  relation_type TEXT NOT NULL DEFAULT 'found_by',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (defect_id, case_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_comments",
+      "tblName": "defect_comments",
+      "sql": "CREATE TABLE defect_comments (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  content TEXT NOT NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_events",
+      "tblName": "defect_events",
+      "sql": "CREATE TABLE defect_events (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  action TEXT NOT NULL,\n  before_json TEXT,\n  after_json TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_exec_records",
+      "tblName": "defect_exec_records",
+      "sql": "CREATE TABLE defect_exec_records (\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  exec_record_id INTEGER NOT NULL REFERENCES exec_records(id) ON DELETE CASCADE,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (defect_id, exec_record_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_requirements",
+      "tblName": "defect_requirements",
+      "sql": "CREATE TABLE defect_requirements (\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  requirement_id INTEGER REFERENCES requirements(id) ON DELETE CASCADE,\n  requirement_point_id INTEGER REFERENCES requirement_points(id) ON DELETE CASCADE,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  CHECK (requirement_id IS NOT NULL OR requirement_point_id IS NOT NULL)\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_shares",
+      "tblName": "defect_shares",
+      "sql": "CREATE TABLE defect_shares (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  token_hash TEXT NOT NULL UNIQUE,\n  expires_at TEXT,\n  password_hash TEXT,\n  permission TEXT NOT NULL DEFAULT 'read',\n  revoked_at TEXT,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_templates",
+      "tblName": "defect_templates",
+      "sql": "CREATE TABLE defect_templates (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  defect_type TEXT,\n  fields TEXT NOT NULL DEFAULT '{}',\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_versions",
+      "tblName": "defect_versions",
+      "sql": "CREATE TABLE defect_versions (\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (defect_id, version_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "defect_watchers",
+      "tblName": "defect_watchers",
+      "sql": "CREATE TABLE defect_watchers (\n  defect_id INTEGER NOT NULL REFERENCES defects(id) ON DELETE CASCADE,\n  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (defect_id, user_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "defects",
+      "tblName": "defects",
+      "sql": "CREATE TABLE defects (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  defect_no TEXT NOT NULL UNIQUE,\n  external_no TEXT,\n  title TEXT NOT NULL,\n  description TEXT NOT NULL DEFAULT '',\n  severity TEXT NOT NULL DEFAULT 'medium',\n  priority TEXT NOT NULL DEFAULT 'P2',\n  status TEXT NOT NULL DEFAULT 'new',\n  defect_type TEXT NOT NULL DEFAULT 'functional',\n  environment TEXT,\n  reporter_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  assignee_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  resolver_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  resolution TEXT,\n  source TEXT NOT NULL DEFAULT 'manual',\n  snapshot TEXT NOT NULL DEFAULT '{}',\n  -- external_no / import_batch_id / 两表 kind 列由迁移 086 创建（FK 依赖 import_batches，基线先建 defects 会因引用表不存在而炸 INSERT）\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  resolved_at TEXT\n)"
+    },
+    {
+      "type": "table",
+      "name": "exec_records",
+      "tblName": "exec_records",
+      "sql": "CREATE TABLE exec_records (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  version_id INTEGER REFERENCES versions(id) ON DELETE SET NULL,\n  round_id INTEGER REFERENCES rounds(id) ON DELETE SET NULL,\n  executor TEXT,\n  executed_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  result TEXT NOT NULL,\n  duration_ms INTEGER NOT NULL DEFAULT 0,\n  note TEXT,\n  defect_url TEXT,\n  snapshot TEXT NOT NULL DEFAULT '{}',\n  attachments TEXT NOT NULL DEFAULT '[]',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "filter_views",
+      "tblName": "filter_views",
+      "sql": "CREATE TABLE filter_views (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  filters TEXT NOT NULL DEFAULT '{}',\n  scope TEXT NOT NULL DEFAULT 'private',\n  created_by TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "mcp_capabilities",
+      "tblName": "mcp_capabilities",
+      "sql": "CREATE TABLE mcp_capabilities (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  mcp_id INTEGER NOT NULL REFERENCES mcp_configs(id) ON DELETE CASCADE,\n  tools_json TEXT NOT NULL DEFAULT '[]',\n  prompts_json TEXT NOT NULL DEFAULT '[]',\n  resources_json TEXT NOT NULL DEFAULT '[]',\n  status TEXT NOT NULL DEFAULT 'unknown',\n  error TEXT,\n  refreshed_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(mcp_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "mcp_configs",
+      "tblName": "mcp_configs",
+      "sql": "CREATE TABLE mcp_configs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  url TEXT NOT NULL,\n  headers TEXT NOT NULL DEFAULT '{}',\n  enabled INTEGER NOT NULL DEFAULT 1,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "modules",
+      "tblName": "modules",
+      "sql": "CREATE TABLE modules (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  code TEXT,\n  sort INTEGER NOT NULL DEFAULT 0,\n  parent_id INTEGER REFERENCES modules(id) ON DELETE CASCADE\n)"
+    },
+    {
+      "type": "table",
+      "name": "notifications",
+      "tblName": "notifications",
+      "sql": "CREATE TABLE notifications (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  project_id INTEGER REFERENCES projects(id) ON DELETE CASCADE,\n  defect_id INTEGER REFERENCES defects(id) ON DELETE CASCADE,\n  case_id INTEGER REFERENCES cases(id) ON DELETE CASCADE,\n  type TEXT NOT NULL,\n  title TEXT NOT NULL,\n  content TEXT NOT NULL DEFAULT '',\n  read_at TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "project_endpoints",
+      "tblName": "project_endpoints",
+      "sql": "CREATE TABLE project_endpoints (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  endpoint_key TEXT NOT NULL,\n  name TEXT NOT NULL,\n  sort INTEGER NOT NULL DEFAULT 0,\n  enabled INTEGER NOT NULL DEFAULT 1,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(project_id, endpoint_key)\n)"
+    },
+    {
+      "type": "table",
+      "name": "projects",
+      "tblName": "projects",
+      "sql": "CREATE TABLE projects (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  code TEXT,\n  description TEXT,\n  status TEXT NOT NULL DEFAULT 'active',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "reports",
+      "tblName": "reports",
+      "sql": "CREATE TABLE reports (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  version_id INTEGER REFERENCES versions(id) ON DELETE SET NULL,\n  round_id INTEGER REFERENCES rounds(id) ON DELETE SET NULL,\n  name TEXT NOT NULL,\n  summary TEXT,\n  content TEXT NOT NULL,\n  created_by TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "req_comments",
+      "tblName": "req_comments",
+      "sql": "CREATE TABLE req_comments (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  point_id INTEGER NOT NULL REFERENCES requirement_points(id) ON DELETE CASCADE,\n  author TEXT,\n  content TEXT NOT NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "requirement_point_ai_analysis",
+      "tblName": "requirement_point_ai_analysis",
+      "sql": "CREATE TABLE requirement_point_ai_analysis (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  requirement_id INTEGER NOT NULL REFERENCES requirements(id) ON DELETE CASCADE,\n  requirement_point_id INTEGER NOT NULL UNIQUE REFERENCES requirement_points(id) ON DELETE CASCADE,\n  code TEXT NOT NULL UNIQUE,\n  analysis_type TEXT NOT NULL DEFAULT 'requirement_point_analysis',\n  category TEXT NOT NULL DEFAULT 'ai_requirement_point',\n  schema_version INTEGER NOT NULL DEFAULT 1,\n  status TEXT NOT NULL DEFAULT 'completed',\n  source_hash TEXT NOT NULL,\n  content_json TEXT NOT NULL,\n  last_error TEXT,\n  attempts INTEGER NOT NULL DEFAULT 0,\n  locked_at TEXT,\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "requirement_points",
+      "tblName": "requirement_points",
+      "sql": "CREATE TABLE requirement_points (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  requirement_id INTEGER NOT NULL REFERENCES requirements(id) ON DELETE CASCADE,\n  title TEXT NOT NULL,\n  description TEXT,\n  priority TEXT NOT NULL DEFAULT 'P2',\n  category TEXT,\n  status TEXT NOT NULL DEFAULT 'open',\n  sort INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "requirements",
+      "tblName": "requirements",
+      "sql": "CREATE TABLE requirements (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  version TEXT,\n  description TEXT,\n  source_file TEXT,\n  created_by TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "round_cases",
+      "tblName": "round_cases",
+      "sql": "CREATE TABLE round_cases (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  round_id INTEGER NOT NULL REFERENCES rounds(id) ON DELETE CASCADE,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  sort INTEGER NOT NULL DEFAULT 0,\n  snapshot TEXT NOT NULL DEFAULT '{}',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(round_id, case_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "rounds",
+      "tblName": "rounds",
+      "sql": "CREATE TABLE rounds (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'running',\n  created_by TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "settings",
+      "tblName": "settings",
+      "sql": "CREATE TABLE settings (\n  key TEXT PRIMARY KEY,\n  value TEXT\n)"
+    },
+    {
+      "type": "table",
+      "name": "skill_files",
+      "tblName": "skill_files",
+      "sql": "CREATE TABLE skill_files (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  skill_id INTEGER NOT NULL REFERENCES skills(id) ON DELETE CASCADE,\n  path TEXT NOT NULL,\n  content TEXT NOT NULL,\n  content_type TEXT NOT NULL DEFAULT 'text/plain',\n  size INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(skill_id, path)\n)"
+    },
+    {
+      "type": "table",
+      "name": "skills",
+      "tblName": "skills",
+      "sql": "CREATE TABLE skills (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  description TEXT,\n  content TEXT NOT NULL,\n  scope TEXT NOT NULL DEFAULT 'global',\n  project_id INTEGER,\n  enabled INTEGER NOT NULL DEFAULT 1,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "test_points",
+      "tblName": "test_points",
+      "sql": "CREATE TABLE test_points (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL,\n  requirement_id INTEGER REFERENCES requirements(id) ON DELETE CASCADE,\n  title TEXT NOT NULL,\n  category TEXT,\n  detail TEXT,\n  source TEXT NOT NULL DEFAULT 'ai',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "users",
+      "tblName": "users",
+      "sql": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  username TEXT UNIQUE NOT NULL,\n  password_hash TEXT NOT NULL,\n  display_name TEXT,\n  role TEXT NOT NULL DEFAULT 'member',\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    },
+    {
+      "type": "table",
+      "name": "version_case_assignments",
+      "tblName": "version_case_assignments",
+      "sql": "CREATE TABLE version_case_assignments (\n  version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  assignee_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  assigned_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  assigned_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (version_id, case_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "version_cases",
+      "tblName": "version_cases",
+      "sql": "CREATE TABLE version_cases (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,\n  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,\n  added_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  UNIQUE(version_id, case_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "version_members",
+      "tblName": "version_members",
+      "sql": "CREATE TABLE version_members (\n  version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,\n  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  added_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),\n  PRIMARY KEY (version_id, user_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "versions",
+      "tblName": "versions",
+      "sql": "CREATE TABLE versions (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  name TEXT NOT NULL,\n  code TEXT,\n  owner TEXT,\n  description TEXT,\n  plan_start TEXT,\n  plan_end TEXT,\n  status TEXT NOT NULL DEFAULT 'active',\n  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))\n)"
+    }
+  ]
+}

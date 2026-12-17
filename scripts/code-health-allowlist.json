@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-02T10:39:36.694Z",
+  "note": "代码健康迁移基线：环/重复/超限只减不增；新增违规不得加入本表。规则见 AGENTS.md §2.11、docs/code-health.md。",
+  "cycles": {},
+  "duplicates": {
+    "status-label": {
+      "web/src/entities/defect/config/labels.ts": 1,
+      "server/src/modules/defects/domain/labels.ts": 1
+    },
+    "open-defect-statuses": {
+      "web/src/entities/defect/config/labels.ts": 1,
+      "server/src/defectStatuses.ts": 1
+    }
+  },
+  "oversized": {},
+  "serviceExports": {}
+}
