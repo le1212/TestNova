@@ -13,8 +13,9 @@ const workDir = mkdtempSync(join(tmpdir(), 'tcm-layered-settings-'));
 process.env.TCM_DATA_DIR = workDir;
 process.chdir(workDir);
 
-const { db } = await import('../src/db/index.js');
+const { db, asyncDb } = await import('../src/db/index.js');
 const { settingsRouter } = await import('../src/modules/settings/routes.js');
+const { loadSettingsCache, getCachedSetting } = await import('../src/db/settingsCache.js');
 const { signToken } = await import('../src/auth.js');
 const { startTestServer } = await import('./helpers/testServer.js');
 
@@ -140,4 +141,31 @@ test('JSON 备份导出：小库走 200 流式分支并产出合法备份', asyn
   assert.ok(Array.isArray(parsed.projects), '备份必须包含 projects 表');
   assert.ok(Array.isArray(parsed.settings), '备份必须包含 settings 表');
   assert.ok(parsed.users.some((row: any) => row.username === 'admin'));
+});
+
+test('AI 配置写入与删除即时同步设置缓存（MySQL 读路径契约）', async () => {
+  // 模拟 MySQL 运行态：缓存先整体载入，此后 getSetting 类读方（AI 客户端等）只看缓存不看库。
+  await loadSettingsCache(asyncDb);
+
+  const save = await request('/ai', {
+    method: 'PUT',
+    body: JSON.stringify({ api_key: 'sk-cache123456', embedding_api_key: 'ek-cache654321' }),
+  });
+  assert.equal(save.status, 200);
+  assert.equal(getCachedSetting('ai.api_key'), 'sk-cache123456');
+  assert.equal(getCachedSetting('ai.embedding_api_key'), 'ek-cache654321');
+
+  // 删除（置空）同样必须即时同步：生产曾因缓存失联出现「删了 key，AI 仍用旧值直到重启」。
+  const clear = await request('/ai', {
+    method: 'PUT',
+    body: JSON.stringify({ api_key: '', embedding_api_key: '' }),
+  });
+  assert.equal(clear.status, 200);
+  assert.equal(getCachedSetting('ai.api_key'), '');
+  assert.equal(getCachedSetting('ai.embedding_api_key'), '');
+
+  // 库侧口径一致：设置页状态卡（findSettingValue 直查库）与缓存两边都认为未配置。
+  const body = await (await request('/ai')).json() as any;
+  assert.equal(body.api_key_configured, false);
+  assert.equal(body.embedding_api_key_configured, false);
 });
